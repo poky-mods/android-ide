@@ -14,5 +14,4 @@ local.properties
 reference/
 tmp/
 app/src/main/java/com/itsaky/
-app/src/main/res/
-
+app/src/main/res/drawable*

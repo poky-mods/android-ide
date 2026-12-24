@@ -22,7 +22,7 @@
     <string name="action_retry">Retry</string>
 
     <!-- Main screen -->
-    <string name="new_project">New Java project</string>
+    <string name="new_project">New project</string>
     <string name="open_project">Open project</string>
     <string name="clone_project">Clone from Git</string>
     <string name="recent_projects">Recent projects</string>
