@@ -43,7 +43,7 @@ public final class SdkManagerActivity extends AppCompatActivity {
         platformList = findViewById(R.id.platform_list);
         progressBar = findViewById(R.id.sdk_progress);
         statusText = findViewById(R.id.sdk_status);
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, new ArrayList<>());
+        adapter = new ArrayAdapter<>(this, R.layout.item_platform, R.id.text1, new ArrayList<>());
         platformList.setAdapter(adapter);
         refresh();
 

@@ -22,8 +22,11 @@ public final class IndentFormatter implements Formatter {
 
     @Override
     public void format(@NonNull Content text, @NonNull TextRange cursorRange) {
-        formatRegion(text, new TextRange(0, 0, text.getLineCount() - 1,
-                text.getColumnCount(text.getLineCount() - 1)), cursorRange);
+        formatRegion(text, new TextRange(
+                new io.github.rosemoe.sora.text.CharPosition(0, 0),
+                new io.github.rosemoe.sora.text.CharPosition(
+                        text.getLineCount() - 1,
+                        text.getColumnCount(text.getLineCount() - 1))), cursorRange);
     }
 
     @Override

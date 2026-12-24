@@ -31,7 +31,7 @@ public final class JavaLanguage extends IdeLanguage {
         publisher.checkCancelled();
         StringBuilder source = new StringBuilder();
         for (int i = 0; i < content.getLineCount(); i++) {
-            source.append(content.getLine(i)).append('\n');
+            source.append(content.getLine(i).toString()).append('\n');
         }
         String prefix = SymbolIndex.prefixBefore(source.toString(), position.line, position.column);
         List<String> suggestions = symbolIndex.suggestionsFor(
@@ -48,9 +48,9 @@ public final class JavaLanguage extends IdeLanguage {
 
     @Override
     public int getIndentAdvance(@NonNull ContentReference content, int line, int column) {
-        String text = content.getLine(line);
+        String text = content.getLine(line).toString();
         int indent = super.getIndentAdvance(content, line, column);
-        if (text.toString().trim().endsWith("{")) {
+        if (text.trim().endsWith("{")) {
             return indent;
         }
         return indent;

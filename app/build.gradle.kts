@@ -1,6 +1,29 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+val signingPropertiesFile = rootProject.file("key.properties")
+val signingProperties = Properties().apply {
+    if (signingPropertiesFile.isFile) {
+        signingPropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun signingValue(key: String, envVar: String): String? =
+    System.getenv(envVar)
+        ?: signingProperties.getProperty(key)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = signingValue("storeFile", "ANDROID_KEYSTORE_PATH")?.let { path ->
+    val file = rootProject.file(path)
+    if (file.isAbsolute) file else signingPropertiesFile.parentFile.resolve(path)
+} ?: signingPropertiesFile.parentFile.resolve("release-keystore.jks")
+
+val hasReleaseSigning = releaseStoreFile.isFile &&
+    signingValue("storePassword", "ANDROID_STORE_PASSWORD") != null &&
+    signingValue("keyAlias", "ANDROID_KEY_ALIAS") != null &&
+    signingValue("keyPassword", "ANDROID_KEY_PASSWORD") != null
 
 android {
     namespace = "com.androidide"
@@ -26,6 +49,19 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = signingValue("storePassword", "ANDROID_STORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "ANDROID_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "ANDROID_KEY_PASSWORD")
+                enableV1Signing = true
+                enableV2Signing = true
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -33,6 +69,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

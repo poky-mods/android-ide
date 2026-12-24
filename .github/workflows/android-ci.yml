@@ -12,8 +12,21 @@ concurrency:
 
 jobs:
   build:
-    name: Build IDE debug APK
+    name: Build IDE ${{ matrix.variant }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: debug
+            gradle_tasks: assembleDebug testDebugUnitTest
+            artifact_name: android-ide-debug
+            apk_path: app/build/outputs/apk/debug/app-debug.apk
+          - variant: release
+            gradle_tasks: assembleRelease testReleaseUnitTest
+            artifact_name: android-ide-release-signed
+            apk_path: app/build/outputs/apk/release/app-release.apk
+
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
@@ -29,12 +42,28 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Assemble debug APK and run unit tests
-        run: gradle assembleDebug testDebugUnitTest --no-daemon --stacktrace
+      - name: Prepare release keystore
+        if: matrix.variant == 'release'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::error::Missing secret ANDROID_KEYSTORE_BASE64"
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release-keystore.jks"
 
-      - name: Upload debug APK
+      - name: Assemble ${{ matrix.variant }} APK and run unit tests
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release-keystore.jks
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle ${{ matrix.gradle_tasks }} --no-daemon
+
+      - name: Upload ${{ matrix.variant }} APK
         uses: actions/upload-artifact@v4
         with:
-          name: android-ide-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.apk_path }}
           if-no-files-found: error

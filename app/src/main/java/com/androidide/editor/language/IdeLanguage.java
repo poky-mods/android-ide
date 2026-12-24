@@ -50,7 +50,7 @@ public abstract class IdeLanguage implements Language {
 
     @Override
     public int getIndentAdvance(@NonNull ContentReference content, int line, int column) {
-        String text = content.getLine(line);
+        String text = content.getLine(line).toString();
         if (column > text.length()) {
             column = text.length();
         }

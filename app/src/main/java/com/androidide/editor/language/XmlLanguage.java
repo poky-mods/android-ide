@@ -37,7 +37,7 @@ public final class XmlLanguage extends IdeLanguage {
         publisher.checkCancelled();
         StringBuilder source = new StringBuilder();
         for (int i = 0; i < content.getLineCount(); i++) {
-            source.append(content.getLine(i)).append('\n');
+            source.append(content.getLine(i).toString()).append('\n');
         }
         String text = source.toString();
         String[] lines = text.split("\\R", -1);

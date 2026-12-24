@@ -65,7 +65,7 @@ public abstract class TokenAnalyzer implements AnalyzeManager {
         int[] lineOffsets = new int[content.getLineCount() + 1];
         for (int line = 0; line < content.getLineCount(); line++) {
             lineOffsets[line] = source.length();
-            source.append(content.getLine(line));
+            source.append(content.getLine(line).toString());
             source.append('\n');
         }
         lineOffsets[content.getLineCount()] = source.length();
