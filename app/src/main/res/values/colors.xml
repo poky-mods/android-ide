@@ -1,18 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#2563EB</color>
-    <color name="on_primary">#FFFFFF</color>
-    <color name="primary_container">#DBEAFE</color>
-    <color name="on_primary_container">#1E3A8A</color>
-    <color name="secondary">#475569</color>
-    <color name="on_secondary">#FFFFFF</color>
-    <color name="surface">#F8FAFC</color>
-    <color name="surface_variant">#EEF2F7</color>
-    <color name="on_surface">#0F172A</color>
-    <color name="on_surface_variant">#475569</color>
-    <color name="outline">#CBD5E1</color>
-    <color name="card_background">#FFFFFF</color>
-    <color name="status_bar">#F1F5F9</color>
-    <color name="accent_green">#16A34A</color>
-    <color name="accent_orange">#EA580C</color>
-    <color name="accent_purple">#7C3AED</color>
+    <color name="color_primary">#1976D2</color>
+    <color name="color_primary_dark">#0D47A1</color>
+    <color name="color_accent">#4EC9B0</color>
+    <color name="background">#1E1E1E</color>
+    <color name="surface">#252526</color>
+    <color name="surface_alt">#2D2D30</color>
+    <color name="text_primary">#D4D4D4</color>
+    <color name="text_secondary">#9E9E9E</color>
+    <color name="divider">#333333</color>
+    <color name="tab_active">#1E1E1E</color>
+    <color name="tab_inactive">#2D2D30</color>
+    <color name="diagnostic_error">#F14C4C</color>
+    <color name="diagnostic_warning">#CCA700</color>
+    <color name="diagnostic_success">#4EC9B0</color>
 </resources>

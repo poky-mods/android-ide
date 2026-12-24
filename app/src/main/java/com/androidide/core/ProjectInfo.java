@@ -1,62 +1,57 @@
 package com.androidide.core;
 
-import com.androidide.gradle.GradleConfig;
-import com.androidide.storage.VirtualFile;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * Metadata for a discovered Android project in the active workspace.
- */
+/** Project configuration extracted from Gradle DSL files (never executed). */
 public final class ProjectInfo {
 
-    private final String name;
-    private final VirtualFile root;
-    private final GradleConfig config;
-    private final long lastModified;
+    public String rootPath = "";
+    public String name = "";
+    public String applicationId = "";
+    public String namespace = "";
+    public int compileSdk = IdePreferences.DEFAULT_SDK;
+    public int minSdk = 26;
+    public int targetSdk = IdePreferences.DEFAULT_SDK;
+    public int versionCode = 1;
+    public String versionName = "1.0";
+    public String sourceDir = "src/main/java";
+    public String manifestPath = "src/main/AndroidManifest.xml";
+    public String resDir = "src/main/res";
+    public String assetsDir = "src/main/assets";
+    public final List<String> dependencies = new ArrayList<>();
+    public final List<String> unsupportedFeatures = new ArrayList<>();
+    public final List<String> gradleFiles = new ArrayList<>();
 
-    public ProjectInfo(String name, VirtualFile root, GradleConfig config) {
-        this.name = name;
-        this.root = root;
-        this.config = config != null ? config : new GradleConfig();
-        this.lastModified = root != null ? root.lastModified() : 0L;
+    public boolean hasUnsupportedFeatures() {
+        return !unsupportedFeatures.isEmpty();
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public VirtualFile getRoot() {
-        return root;
-    }
-
-    public GradleConfig getConfig() {
-        return config;
-    }
-
-    public long getLastModified() {
-        return lastModified;
-    }
-
-    public String getDisplayName() {
-        String appName = config.getApplicationId();
-        if (appName == null || appName.isEmpty()) {
-            return name;
+    /** Returns the platform API actually available for compilation. */
+    public int resolveCompileSdk() {
+        int api = compileSdk;
+        if (SdkManager.isPlatformInstalled(api)) {
+            return api;
         }
-        return name;
+        if (SdkManager.isPlatformInstalled(IdePreferences.DEFAULT_SDK)) {
+            return IdePreferences.DEFAULT_SDK;
+        }
+        List<Integer> installed = SdkManager.getInstalledPlatforms();
+        return installed.isEmpty() ? api : installed.get(installed.size() - 1);
     }
 
-    public String getSummary() {
-        StringBuilder sb = new StringBuilder();
-        String appId = config.getApplicationId();
-        if (appId == null || appId.isEmpty()) appId = config.getNamespace();
-        if (appId != null && !appId.isEmpty()) sb.append(appId);
-        if (config.getMinSdk() > 0) {
-            if (sb.length() > 0) sb.append("  ·  ");
-            sb.append("API ").append(config.getMinSdk()).append('+');
+    public String getEffectiveApplicationId() {
+        if (!applicationId.isEmpty()) {
+            return applicationId;
         }
-        if (config.getGradleScriptKind() != null) {
-            if (sb.length() > 0) sb.append("  ·  ");
-            sb.append(config.getGradleScriptKind());
+        if (!namespace.isEmpty()) {
+            return namespace;
         }
-        return sb.toString();
+        return "com.example.app";
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + getEffectiveApplicationId() + ")";
     }
 }
