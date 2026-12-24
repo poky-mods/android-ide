@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import io.github.rosemoe.sora.lang.format.Formatter;
 import io.github.rosemoe.sora.text.Content;
+import io.github.rosemoe.sora.text.ContentReference;
 import io.github.rosemoe.sora.text.TextRange;
 
 /** Brace-aware indentation formatter for Java and XML source. */
@@ -39,8 +40,8 @@ public final class IndentFormatter implements Formatter {
                 lines[i] = text.getLine(i).toString();
             }
             int depth = 0;
-            int start = Math.max(0, rangeToFormat.start.line);
-            int end = Math.min(lines.length - 1, rangeToFormat.end.line);
+            int start = Math.max(0, rangeToFormat.getStart().line);
+            int end = Math.min(lines.length - 1, rangeToFormat.getEnd().line);
             for (int i = start; i <= end; i++) {
                 String trimmed = lines[i].trim();
                 if (trimmed.isEmpty()) {
@@ -60,11 +61,12 @@ public final class IndentFormatter implements Formatter {
                     depth++;
                 }
             }
+            ContentReference reference = new ContentReference(text);
             StringBuilder formatted = new StringBuilder();
             for (int i = 0; i < lines.length; i++) {
                 formatted.append(lines[i]);
                 if (i < lines.length - 1) {
-                    formatted.append(text.getLineSeparator(i));
+                    formatted.append(reference.getLineSeparator(i));
                 }
             }
             if (receiver != null) {

@@ -8,6 +8,7 @@ import com.androidide.core.ProjectInfo;
 import com.androidide.editor.completion.AndroidResourceCompletion;
 
 import java.io.File;
+import java.util.List;
 
 import io.github.rosemoe.sora.lang.completion.CompletionCancelledException;
 import io.github.rosemoe.sora.lang.completion.CompletionItemKind;

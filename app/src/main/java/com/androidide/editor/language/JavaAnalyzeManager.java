@@ -10,6 +10,7 @@ import java.util.Set;
 
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticsContainer;
+import io.github.rosemoe.sora.lang.styling.Span;
 import io.github.rosemoe.sora.lang.styling.Spans;
 import com.androidide.editor.scheme.SchemeAndroidIDE;
 

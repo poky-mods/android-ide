@@ -14,3 +14,5 @@
 ## Build and verification
 - Single-module Gradle Kotlin DSL, AGP 8.7.3, compileSdk 35, minSdk 26, Java 17, Sora editor `0.23.4` from Maven Central.
 - **Never invoke a local compiler/toolchain here** — compilation is done in GitHub CI (`.github/workflows/android-ci.yml`: `gradle assembleDebug testDebugUnitTest`) or on a PC.
+- GitHub repo is `poky-mods/android-ide`; `/workspace/.git` is a sync metadata dir, not a git checkout, so use `gh -R poky-mods/android-ide` (e.g. `gh run list -R poky-mods/android-ide`, `gh run view <id> -R poky-mods/android-ide --log-failed`). Local files only reach CI after a commit/push.
+- `app/` uses stock Sora `0.23.4` from Maven Central, whose API differs from the reference's `0.23.4-ce8de8e-SNAPSHOT` fork: `EditorColorScheme(boolean)`, `StyleReceiver`, `Spans` vs `Spans.Modifier`, 4-arg `DiagnosticDetail`, `TextRange.getStart()/getEnd()`, `ContentReference.getLineSeparator(int)`, and 2-arg `EventReceiver` lambdas.

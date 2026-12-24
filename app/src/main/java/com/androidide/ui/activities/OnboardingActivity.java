@@ -13,7 +13,9 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
@@ -140,7 +142,7 @@ public final class OnboardingActivity extends AppCompatActivity {
         @NonNull
         @Override
         public Fragment createFragment(int position) {
-            return OnboardingSlideFragment.newInstance(position);
+            return new OnboardingSlideFragment(position);
         }
 
         @Override
@@ -150,22 +152,17 @@ public final class OnboardingActivity extends AppCompatActivity {
     }
 
     /** One onboarding page; page 2 hosts the lightweight setup controls. */
-    public static final class OnboardingSlideFragment extends androidx.fragment.app.Fragment {
-        private static final String ARG_PAGE = "page";
+    public final class OnboardingSlideFragment extends Fragment {
+        private final int page;
 
-        public static OnboardingSlideFragment newInstance(int page) {
-            OnboardingSlideFragment fragment = new OnboardingSlideFragment();
-            Bundle args = new Bundle();
-            args.putInt(ARG_PAGE, page);
-            fragment.setArguments(args);
-            return fragment;
+        OnboardingSlideFragment(int page) {
+            this.page = page;
         }
 
         @Nullable
         @Override
         public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                                  @Nullable Bundle savedInstanceState) {
-            int page = requireArguments().getInt(ARG_PAGE);
             View root = inflater.inflate(R.layout.fragment_onboarding_slide, container, false);
             TextView title = root.findViewById(R.id.slide_title);
             TextView body = root.findViewById(R.id.slide_body);

@@ -27,7 +27,7 @@ public final class SchemeAndroidIDE extends EditorColorScheme {
     private final boolean dark;
 
     public SchemeAndroidIDE(@NonNull Context context, boolean dark) {
-        super(context);
+        super(dark);
         this.dark = dark;
         applyDefault();
         applyIdeColors();

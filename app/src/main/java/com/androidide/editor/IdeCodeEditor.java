@@ -63,7 +63,7 @@ public final class IdeCodeEditor extends CodeEditor {
             completion.setEnabled(true);
         }
 
-        subscribeEvent(ContentChangeEvent.class, event -> {
+        subscribeEvent(ContentChangeEvent.class, (event, unsubscribe) -> {
             if (!applyingDocument && documentListener != null) {
                 documentListener.onContentChanged(getText().toString(), true);
             }

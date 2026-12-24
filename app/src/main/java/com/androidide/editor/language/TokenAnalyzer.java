@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.rosemoe.sora.lang.analysis.AnalyzeManager;
+import io.github.rosemoe.sora.lang.analysis.StyleReceiver;
+import io.github.rosemoe.sora.lang.diagnostic.DiagnosticDetail;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticsContainer;
 import io.github.rosemoe.sora.lang.styling.Span;
@@ -57,8 +59,9 @@ public abstract class TokenAnalyzer implements AnalyzeManager {
             return;
         }
         Styles styles = new Styles();
-        Spans.Modifier modifier = new LineSpans(content.getLineCount());
-        styles.spans = modifier;
+        LineSpans lineSpans = new LineSpans(content.getLineCount());
+        styles.spans = lineSpans;
+        Spans.Modifier modifier = lineSpans.modify();
         diagnostics.reset();
 
         StringBuilder source = new StringBuilder();
@@ -99,7 +102,7 @@ public abstract class TokenAnalyzer implements AnalyzeManager {
     protected static void addProblem(DiagnosticsContainer container, int start, int end,
                                      short severity, String message) {
         DiagnosticRegion region = new DiagnosticRegion(start, end, severity, 0,
-                new io.github.rosemoe.sora.lang.diagnostic.DiagnosticDetail(message));
+                new DiagnosticDetail(message, null, null, null));
         container.addDiagnostic(region);
     }
 

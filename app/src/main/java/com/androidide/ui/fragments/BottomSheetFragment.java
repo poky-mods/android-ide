@@ -16,6 +16,8 @@ import com.androidide.R;
 import com.androidide.util.BuildLog;
 import com.androidide.ui.adapters.BuildLogAdapter;
 
+import java.util.List;
+
 /** Bottom panel hosting build output, diagnostics, app log, and terminal output. */
 public final class BottomSheetFragment extends Fragment {
 
