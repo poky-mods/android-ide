@@ -17,6 +17,7 @@ public final class IdeApplication extends Application {
         super.onCreate();
         Environment.init(this);
         IdePreferences.init(this);
+        com.itsaky.androidide.app.BaseApplication.setInstance(this);
         workspace = new ProjectWorkspace();
         applyTheme();
     }

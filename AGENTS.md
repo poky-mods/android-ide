@@ -1,19 +1,21 @@
 # Project notes
 
-## Current state (Phase 2 — UI & editor crossover)
-- `app/` now contains a Java-only Android IDE rebuilt from scratch using the reference's UI/editor concepts; `reference/` remains a read-only clone (commit `77ee1a3`) for study only.
-- No Gradle execution, no Gradle Tooling API, no Kotlin language support or Kotlin compiler dependencies. `com.androidide.compiler.BuildService` is an extension-point stub for the non-Gradle pipeline (aapt2 -> javac -> DEX -> APK -> sign -> install) to be implemented next. Its package was moved from `com.androidide.build` to `com.androidide.compiler` because a `build/` source path was excluded from the pushed repo.
-- Gradle `.gradle`/`.gradle.kts` files in user projects are parsed as configuration inputs by `GradleConfigParser` and produce unsupported-feature warnings.
+## Current state (Phase 3 — Compose + exact AndroidIDE templates)
+- `app/` is a Kotlin + Jetpack Compose Android IDE (AGP 8.7.3, compileSdk 35, minSdk 26, Kotlin 1.9.24, Compose compiler 1.5.14, Sora editor `0.23.4` from Maven Central). `reference/` remains a read-only clone (commit `77ee1a3`) for study only.
+- Launcher icon is copied verbatim from `reference/core/resources/src/main/res/mipmap-*`.
+- `com.androidide.ui.compose` + `MainActivity` / `OnboardingActivity` port AndroidIDE's 3-screen Compose flow (main actions -> Flexbox/grid template list -> recipe-driven template details).
+- `app/src/main/assets/templates/**` (45 files) and `app/src/main/assets/common/gradle-wrapper.zip` are copied verbatim from the reference; `app/src/main/java/com/itsaky/androidide/templates/**` (76 Kotlin files) plus verbatim LemMinX XML-builder and AAPT config support classes port the exact AndroidIDE template engine (8 templates, Java and Kotlin output).
+- Narrow compatibility shims under `com.android.SdkConstants`, `com.android.utils.ILogger`, `com.itsaky.androidide.{app,managers,utils,xml.permissions}` bridge reference-internal APIs; `jdkx.lang.model.*` is substituted with `javax.lang.model.*`.
+- `com.androidide.compiler.BuildService` is an extension-point stub for a non-Gradle build pipeline. Gradle `.gradle`/`.gradle.kts` files in user projects are parsed as configuration inputs by `GradleConfigParser`.
 
 ## Architecture
-- `com.androidide.core`: `IdeApplication`, `Environment` (app-private projects/platforms/tools dirs), `IdePreferences`, `SdkManager` (SDK 30 android.jar at setup; on-demand platforms), `ProjectInfo`.
-- `com.androidide.project`: `GradleConfigParser`, `ProjectScanner`, `ProjectWorkspace`, `ProjectTemplateGenerator`.
-- `com.androidide.compiler`: `BuildService` (build pipeline extension point).
-- `com.androidide.editor`: `IdeCodeEditor` (Sora 0.23.4), `JavaLanguage`/`JavaAnalyzeManager`, `XmlLanguage`/`XmlAnalyzeManager`, `SymbolIndex`, `AndroidResourceCompletion`, `SearchReplaceController`, `EditorTabManager`, `DiagnosticRegistry`, `SchemeAndroidIDE`.
-- `com.androidide.ui`: `OnboardingActivity`, `MainActivity`, `EditorActivity`, `SdkManagerActivity`, `PreferencesActivity`, adapters, fragments.
+- `com.androidide.core`: `IdeApplication`, `Environment`, `IdePreferences`, `SdkManager`, `ProjectInfo`.
+- `com.androidide.project`: `GradleConfigParser`, `ProjectScanner`, `ProjectWorkspace`, `ProjectTemplateGenerator` (JVM fallback), `TemplateProjectCreator` (Compose/template-engine bridge).
+- `com.androidide.compiler`: `BuildService`.
+- `com.androidide.editor`: `IdeCodeEditor` (Sora 0.23.4), Java/Xml languages, completion, diagnostics, `SchemeAndroidIDE`.
+- `com.androidide.ui`: Compose `MainActivity`, `OnboardingActivity`, `EditorActivity`, `SdkManagerActivity`, `PreferencesActivity`.
 
 ## Build and verification
-- Single-module Gradle Kotlin DSL, AGP 8.7.3, compileSdk 35, minSdk 26, Java 17, Sora editor `0.23.4` from Maven Central.
 - **Never invoke a local compiler/toolchain here** — compilation is done in GitHub CI (`.github/workflows/android-ci.yml`: `gradle assembleDebug testDebugUnitTest`) or on a PC.
-- GitHub repo is `poky-mods/android-ide`; `/workspace/.git` is a sync metadata dir, not a git checkout, so use `gh -R poky-mods/android-ide` (e.g. `gh run list -R poky-mods/android-ide`, `gh run view <id> -R poky-mods/android-ide --log-failed`). Local files only reach CI after a commit/push.
-- `app/` uses stock Sora `0.23.4` from Maven Central, whose API differs from the reference's `0.23.4-ce8de8e-SNAPSHOT` fork: `EditorColorScheme(boolean)`, `StyleReceiver`, `Spans` vs `Spans.Modifier`, 4-arg `DiagnosticDetail`, `TextRange.getStart()/getEnd()`, `ContentReference.getLineSeparator(int)`, and 2-arg `EventReceiver` lambdas.
+- GitHub repo is `poky-mods/android-ide`; `/workspace/.git` is sync metadata, so use `gh -R poky-mods/android-ide` (e.g. `gh run list -R poky-mods/android-ide`, `gh run view <id> -R poky-mods/android-ide --log-failed`). Local files only reach CI after a commit/push.
+- Stock Sora `0.23.4` API differs from the reference's `0.23.4-ce8de8e-SNAPSHOT`: `EditorColorScheme(boolean)`, `StyleReceiver`, `Spans` vs `Spans.Modifier`, 4-arg `DiagnosticDetail`, `TextRange.getStart()/getEnd()`, `ContentReference.getLineSeparator(int)`, 2-arg `EventReceiver` lambdas.

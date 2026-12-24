@@ -25,6 +25,12 @@ public final class ProjectTemplateGenerator {
         if (root.exists()) {
             throw new IOException("A project named " + name + " already exists");
         }
+        if (com.itsaky.androidide.app.BaseApplication.isInitialized()) {
+            File created = createFromReferenceTemplate(parent, name, packageName, minSdk, targetSdk);
+            if (created != null) {
+                return created;
+            }
+        }
         String pkgPath = packageName.replace('.', '/');
         File src = new File(root, "src/main/java/" + pkgPath);
         File resLayout = new File(root, "src/main/res/layout");
@@ -138,6 +144,26 @@ public final class ProjectTemplateGenerator {
 
         IdePreferences.addRecentProject(root.getAbsolutePath());
         return root;
+    }
+
+    /** Executes the reference's Empty Activity template when running on Android. */
+    private static File createFromReferenceTemplate(File parent, String name, String packageName,
+                                                    int minSdk, int targetSdk) {
+        for (com.itsaky.androidide.templates.Template<?> template :
+                TemplateProjectCreator.templates()) {
+            if (template.templateName != com.androidide.R.string.template_empty) {
+                continue;
+            }
+            java.util.Map<Integer, Object> values = new java.util.HashMap<>();
+            values.put(com.itsaky.androidide.templates.R.string.project_app_name, name);
+            values.put(com.itsaky.androidide.templates.R.string.package_name, packageName);
+            values.put(com.itsaky.androidide.templates.R.string.wizard_save_location,
+                    parent.getAbsolutePath());
+            values.put(com.itsaky.androidide.templates.R.string.minimum_sdk,
+                    com.itsaky.androidide.templates.Sdk.fromApiLevel(minSdk));
+            return TemplateProjectCreator.create(template, values);
+        }
+        return null;
     }
 
     private static String escapeXml(String text) {

@@ -81,18 +81,20 @@ public final class SearchReplaceController {
             return 0;
         }
         String[] lines = text.split("\\R", -1);
-        int cursorLine = 0;
-        int lineStart = 0;
-        for (Match match : matches) {
-            while (cursorLine < match.line) {
-                out.append(lines[cursorLine]).append('\n');
-                cursorLine++;
+        int matchIndex = 0;
+        for (int line = 0; line < lines.length; line++) {
+            String original = lines[line];
+            int cursor = 0;
+            while (matchIndex < matches.size() && matches.get(matchIndex).line == line) {
+                Match match = matches.get(matchIndex++);
+                out.append(original, cursor, match.startColumn).append(replacement);
+                cursor = match.endColumn;
             }
-            int offset = lineStart + match.startColumn;
-            out.append(text, lineStart, offset).append(replacement);
-            lineStart = lineStart + match.endColumn;
+            out.append(original, cursor, original.length());
+            if (line < lines.length - 1) {
+                out.append('\n');
+            }
         }
-        out.append(text, lineStart, text.length());
         return matches.size();
     }
 

@@ -64,14 +64,18 @@ public abstract class TokenAnalyzer implements AnalyzeManager {
         Spans.Modifier modifier = lineSpans.modify();
         diagnostics.reset();
 
+        int lineCount = content.getLineCount();
+        if (lineCount > 1 && content.getLine(lineCount - 1).length() == 0) {
+            lineCount--;
+        }
         StringBuilder source = new StringBuilder();
-        int[] lineOffsets = new int[content.getLineCount() + 1];
-        for (int line = 0; line < content.getLineCount(); line++) {
+        int[] lineOffsets = new int[lineCount + 1];
+        for (int line = 0; line < lineCount; line++) {
             lineOffsets[line] = source.length();
             source.append(content.getLine(line).toString());
             source.append('\n');
         }
-        lineOffsets[content.getLineCount()] = source.length();
+        lineOffsets[lineCount] = source.length();
 
         analyze(source.toString(), lineOffsets, modifier, diagnostics);
         styles.finishBuilding();

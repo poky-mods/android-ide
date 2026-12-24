@@ -23,9 +23,9 @@ public final class GradleConfigParser {
             "(?:\\b(\\w+)\\s*(?:\\+\\+|--)?\\s*(?:=|:=)\\s*)" +
             "(?:['\"]([^'\"]+)['\"]|(\\d+[Ll]?))");
     private static final Pattern FUNCTION_CALL = Pattern.compile(
-            "\\b([A-Za-z_][\\w.]*)\\s*\\(\\s*['\"]([^'\"]+)['\"]");
+            "\\b([A-Za-z_][\\w.]*)\\s*\\(?\\s*['\"]([^'\"]+)['\"]");
     private static final Pattern NUMBER_IN_CALL = Pattern.compile(
-            "\\b([A-Za-z_][\\w.]*)\\s*\\(\\s*(\\d+)");
+            "\\b([A-Za-z_][\\w.]*)\\s*\\(?\\s*(\\d+)");
     private static final Pattern DEPENDENCY = Pattern.compile(
             "^\\s*(?:implementation|api|compileOnly|runtimeOnly|annotationProcessor|" +
             "testImplementation|androidTestImplementation|kapt|ksp|debugImplementation)\\s*" +
@@ -66,9 +66,16 @@ public final class GradleConfigParser {
         if (appBuild != null) {
             info.gradleFiles.add(relativize(rootDir, appBuild));
             parseModuleBuild(read(appBuild), info);
+            File moduleManifest = new File(appBuild.getParentFile(), "src/main/AndroidManifest.xml");
+            if (moduleManifest.isFile()) {
+                info.manifestPath = relativize(rootDir, moduleManifest);
+                info.sourceDir = joinPath(new File(appBuild.getParentFile()).getName(), "src/main/java");
+                info.resDir = joinPath(new File(appBuild.getParentFile()).getName(), "src/main/res");
+                info.assetsDir = joinPath(new File(appBuild.getParentFile()).getName(), "src/main/assets");
+            }
         }
 
-        if (new File(rootDir, "src/main/AndroidManifest.xml").isFile()) {
+        if (info.manifestPath == null && new File(rootDir, "src/main/AndroidManifest.xml").isFile()) {
             info.manifestPath = "src/main/AndroidManifest.xml";
             info.sourceDir = "src/main/java";
             info.resDir = "src/main/res";

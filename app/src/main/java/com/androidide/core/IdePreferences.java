@@ -122,7 +122,10 @@ public final class IdePreferences {
     }
 
     public static String getSdkRepoBase() {
-        String base = prefs().getString(KEY_SDK_REPO_BASE, DEFAULT_SDK_REPO_BASE);
+        if (prefs == null) {
+            return DEFAULT_SDK_REPO_BASE;
+        }
+        String base = prefs.getString(KEY_SDK_REPO_BASE, DEFAULT_SDK_REPO_BASE);
         return base == null ? DEFAULT_SDK_REPO_BASE : base.replaceAll("/+$", "");
     }
 
@@ -145,6 +148,9 @@ public final class IdePreferences {
     }
 
     public static void addRecentProject(String path) {
+        if (prefs == null) {
+            return;
+        }
         List<String> projects = getRecentProjects();
         projects.remove(path);
         projects.add(0, path);
