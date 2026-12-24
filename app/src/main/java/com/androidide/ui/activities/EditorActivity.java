@@ -21,7 +21,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.androidide.R;
-import com.androidide.build.BuildService;
+import com.androidide.compiler.BuildService;
 import com.androidide.core.IdeApplication;
 import com.androidide.core.IdePreferences;
 import com.androidide.core.ProjectInfo;

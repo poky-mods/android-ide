@@ -2,12 +2,13 @@
 
 ## Current state (Phase 2 — UI & editor crossover)
 - `app/` now contains a Java-only Android IDE rebuilt from scratch using the reference's UI/editor concepts; `reference/` remains a read-only clone (commit `77ee1a3`) for study only.
-- No Gradle execution, no Gradle Tooling API, no Kotlin language support or Kotlin compiler dependencies. `BuildService` is an extension-point stub for the non-Gradle pipeline (aapt2 -> javac -> DEX -> APK -> sign -> install) to be implemented next.
+- No Gradle execution, no Gradle Tooling API, no Kotlin language support or Kotlin compiler dependencies. `com.androidide.compiler.BuildService` is an extension-point stub for the non-Gradle pipeline (aapt2 -> javac -> DEX -> APK -> sign -> install) to be implemented next. Its package was moved from `com.androidide.build` to `com.androidide.compiler` because a `build/` source path was excluded from the pushed repo.
 - Gradle `.gradle`/`.gradle.kts` files in user projects are parsed as configuration inputs by `GradleConfigParser` and produce unsupported-feature warnings.
 
 ## Architecture
 - `com.androidide.core`: `IdeApplication`, `Environment` (app-private projects/platforms/tools dirs), `IdePreferences`, `SdkManager` (SDK 30 android.jar at setup; on-demand platforms), `ProjectInfo`.
 - `com.androidide.project`: `GradleConfigParser`, `ProjectScanner`, `ProjectWorkspace`, `ProjectTemplateGenerator`.
+- `com.androidide.compiler`: `BuildService` (build pipeline extension point).
 - `com.androidide.editor`: `IdeCodeEditor` (Sora 0.23.4), `JavaLanguage`/`JavaAnalyzeManager`, `XmlLanguage`/`XmlAnalyzeManager`, `SymbolIndex`, `AndroidResourceCompletion`, `SearchReplaceController`, `EditorTabManager`, `DiagnosticRegistry`, `SchemeAndroidIDE`.
 - `com.androidide.ui`: `OnboardingActivity`, `MainActivity`, `EditorActivity`, `SdkManagerActivity`, `PreferencesActivity`, adapters, fragments.
 

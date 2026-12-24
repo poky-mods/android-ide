@@ -5,7 +5,6 @@
 .DS_Store
 /build/
 /app/build/
-!app/src/main/java/com/androidide/build/
 /captures
 .externalNativeBuild
 .cxx
