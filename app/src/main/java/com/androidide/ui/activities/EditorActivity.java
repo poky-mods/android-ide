@@ -14,8 +14,8 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
@@ -613,7 +613,7 @@ public final class EditorActivity extends BaseIdeActivity
                 + "\n\n" + getString(R.string.gradle_unsupported_header) + "\n"
                 + (info.unsupportedFeatures.isEmpty() ? "None"
                 : String.join("\n• ", info.unsupportedFeatures));
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.project_settings)
                 .setMessage(details)
                 .setPositiveButton(android.R.string.ok, null)
@@ -666,7 +666,7 @@ public final class EditorActivity extends BaseIdeActivity
             }
         }
         if (unsaved) {
-            new AlertDialog.Builder(this)
+            new MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.msg_unsaved_changes)
                     .setMessage(R.string.msg_close_project_unsaved)
                     .setPositiveButton(android.R.string.ok, (d, w) -> finish())

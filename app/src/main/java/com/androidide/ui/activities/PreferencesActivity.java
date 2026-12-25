@@ -22,6 +22,8 @@ import androidx.preference.PreferenceScreen;
 import com.androidide.R;
 import com.androidide.core.IdeApplication;
 import com.androidide.core.IdePreferences;
+import com.androidide.ui.preferences.TextSizePreference;
+import com.androidide.ui.preferences.TextSizePreferenceDialogFragment;
 
 /**
  * The single centralized Settings screen for the application.
@@ -49,7 +51,7 @@ public final class PreferencesActivity extends BaseIdeActivity {
         toolbar = findViewById(R.id.prefs_toolbar);
         header = findViewById(R.id.prefs_header);
         setSupportActionBar(toolbar);
-        toolbar.setNavigationOnClickListener(v -> onBackPressedDispatcher.onBackPressed());
+        toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
         if (savedInstanceState == null) {
             String category = getIntent().getStringExtra(EXTRA_CATEGORY);
@@ -71,7 +73,7 @@ public final class PreferencesActivity extends BaseIdeActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
-            onBackPressedDispatcher.onBackPressed();
+            getOnBackPressedDispatcher().onBackPressed();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -143,6 +145,22 @@ public final class PreferencesActivity extends BaseIdeActivity {
                 ((PreferencesActivity) getActivity()).showHeader(false);
                 ((PreferencesActivity) getActivity()).toolbar.setTitle(title);
             }
+        }
+
+        @Override
+        public void onDisplayPreferenceDialog(@NonNull Preference preference) {
+            if (preference instanceof TextSizePreference) {
+                String tag = TextSizePreferenceDialogFragment.getTag();
+                if (getParentFragmentManager().findFragmentByTag(tag) != null) {
+                    return;
+                }
+                TextSizePreferenceDialogFragment fragment =
+                        TextSizePreferenceDialogFragment.newInstance(preference.getKey());
+                fragment.setTargetFragment(this, 0);
+                fragment.show(getParentFragmentManager(), tag);
+                return;
+            }
+            super.onDisplayPreferenceDialog(preference);
         }
 
         @Override

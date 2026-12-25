@@ -10,7 +10,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.appcompat.widget.Toolbar;
 
@@ -111,7 +110,7 @@ public final class SdkManagerActivity extends BaseIdeActivity {
             Toast.makeText(this, R.string.sdk_default_locked, Toast.LENGTH_SHORT).show();
             return;
         }
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.sdk_remove_title)
                 .setMessage(getString(R.string.sdk_remove_body, api))
                 .setPositiveButton(android.R.string.ok, (d, w) -> {

@@ -174,8 +174,9 @@ public final class IdeXmlFormatter implements Formatter {
             builder.addAttribute(attr, depth);
         }
         boolean selfClosed = element.isSelfClosed();
-        String behavior = options.getEmptyElementsBehavior();
-        if (selfClosed && "Expand".equalsIgnoreCase(behavior)) {
+        org.eclipse.lemminx.dom.builder.EmptyElements behavior =
+                options.getEmptyElementsBehavior();
+        if (selfClosed && behavior == org.eclipse.lemminx.dom.builder.EmptyElements.Expand) {
             selfClosed = false;
         }
         if (selfClosed) {

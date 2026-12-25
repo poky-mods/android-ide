@@ -175,11 +175,11 @@ public final class IdeCodeEditor extends CodeEditor {
     }
 
     public int getCursorLine() {
-        return getCursor().getLeft().line;
+        return getCursor().getLeftLine();
     }
 
     public int getCursorColumn() {
-        return getCursor().getLeft().column;
+        return getCursor().getLeftColumn();
     }
 
     public void requestCompletion() {
