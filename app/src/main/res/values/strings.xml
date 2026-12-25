@@ -77,4 +77,47 @@
     <string name="prefs_word_wrap">Word wrap</string>
     <string name="prefs_line_numbers">Line numbers</string>
     <string name="prefs_diagnostics">Show diagnostics</string>
+    
+    <string name="template_basic">Basic Project</string>
+    <string name="template_empty">Empty project</string>
+    <string name="template_navigation_drawer">Navigation drawer project</string>
+    <string name="template_compose" translatable="false">Jetpack Compose</string>
+    <string name="template_navigation_tabs">Bottom Navigation Activity</string>
+    <string name="template_tabs">Tabbed Activity</string>
+    <string name="template_no_activity">No Activity</string>
+    <string name="template_no_AndroidX">No AndroidX</string>
+    <string name="wizard_save_location">Save location</string>
+    <string name="wizard_module_name">Module name</string>
+    <string name="wizard_module_type">Module type</string>
+    <string name="msg_package_is_not_valid">Package name is not a valid</string>
+    <string name="msg_invalid_module_name">Invalid Gradle module name</string>
+    <string name="msg_value_empty">Value is empty</string>
+    <string name="msg_file_not_exist">File does not exist</string>
+    <string name="msg_path_must_be_file">Must be path to a file</string>
+    <string name="msg_classname_with_keywords">Class name contains keywords</string>
+    <string name="msg_path_must_be_dir">Must be path to a directory</string>
+    <string name="msg_invalid_layout_name">Invalid layout file name</string>
+    <string name="minimum_sdk">Minimum SDK</string>
+    <string name="package_name">Package name</string>
+    <string name="project_app_name">App name</string>
+    <string name="wizard_language">Project Language</string>
+    <string name="msg_use_kts">Use Kotlin Script (.kts) for Gradle build files</string>
+    <string name="get_started">Get started</string>
+    <string name="msg_create_new_project_greeting">Start your new awesome project!</string>
+    <string name="create_project">Create project</string>
+    <string name="msg_open_existing_project">Open existing project</string>
+    <string name="git_clone_repo">Clone git repository</string>
+    <string name="title_terminal">Terminal</string>
+    <string name="msg_preferences">Preferences</string>
+    <string name="btn_donate">Donate</string>
+    <string name="btn_docs">Documentation</string>
+    <string name="exit">Exit</string>
+    <string name="previous">Previous</string>
+    <string name="msg_invalid_project_details">Invalid project details</string>
+    <string name="project_created_successfully">Project created successfully!</string>
+    <string name="project_creation_failed">Failed to create project</string>
+    <string name="title_confirm_open_project">Confirm project open</string>
+    <string name="msg_confirm_open_project">Do you want to open the project at %1$s?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
 </resources>
