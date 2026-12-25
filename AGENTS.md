@@ -20,6 +20,9 @@
 - `com.androidide.editor`: `IdeCodeEditor` (Sora 0.23.4), Java/Xml languages, completion, diagnostics, `SchemeAndroidIDE`.
 - `com.androidide.ui`: Compose `MainActivity`, `OnboardingActivity`, `EditorActivity`, `SdkManagerActivity`, `PreferencesActivity`.
 
+## Compose drawables
+- Compose `painterResource` only accepts `<vector>` XML or PNG/JPG/WEBP: never pass `<layer-list>`, `<shape>`, `<animated-vector>`, `<adaptive-icon>` (including `R.mipmap.ic_launcher` on API 26+), or `<selector>` drawables. `R.drawable.ic_launcher_main` was converted from a layer-list to a single vector for this reason.
+
 ## Build and verification
 - **Never invoke a local compiler/toolchain here** — compilation is done in GitHub CI (`.github/workflows/android-ci.yml`: `gradle assembleDebug testDebugUnitTest`) or on a PC.
 - GitHub repo is `poky-mods/android-ide`; `/workspace/.git` is sync metadata, so use `gh -R poky-mods/android-ide` (e.g. `gh run list -R poky-mods/android-ide`, `gh run view <id> -R poky-mods/android-ide --log-failed`). Local files only reach CI after a commit/push.
