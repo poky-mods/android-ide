@@ -17,6 +17,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.androidide.R
@@ -317,7 +318,7 @@ class MainActivity : BaseIdeActivity() {
 
                 override fun onError(error: Throwable) {
                     output.append(error.message ?: error.toString())
-                    output.append('\n')
+                    output.append("\n")
                     scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
                 }
             })
