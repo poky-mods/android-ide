@@ -134,6 +134,8 @@ dependencies {
 
     // The same Sora editor engine used by the reference IDE, from Maven Central.
     implementation("io.github.Rosemoe.sora-editor:editor:0.23.4")
+    // Used by the ported JavaPoet sources; declaring it explicitly avoids relying on a transitive version.
+    implementation("org.jetbrains:annotations:24.1.0")
 
     // Lightweight JSON + Git support for project configuration and cloning.
     implementation("com.google.code.gson:gson:2.11.0")
