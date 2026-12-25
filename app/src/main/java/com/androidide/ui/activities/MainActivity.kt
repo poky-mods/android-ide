@@ -3,6 +3,7 @@ package com.androidide.ui.activities
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.DocumentsContract
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -247,6 +248,22 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun fromTreeUri(uri: Uri): File? {
+        // Tree URIs picked from our own SAF provider carry the absolute path as the document id
+        // (see IDEDocumentsProvider); the primary external storage provider uses "primary:<path>".
+        val docId = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrNull()
+        when (uri.authority) {
+            "$packageName.documents" -> {
+                if (!docId.isNullOrEmpty()) return File(docId)
+            }
+            "com.android.externalstorage.documents" -> {
+                if (!docId.isNullOrEmpty()) {
+                    val split = docId.split(':', limit = 2)
+                    if (split.size == 2 && split[0] == "primary") {
+                        return File(android.os.Environment.getExternalStorageDirectory(), split[1])
+                    }
+                }
+            }
+        }
         val path = uri.path ?: return null
         val primary = path.indexOf("/document/primary:")
         if (primary >= 0) {

@@ -17,6 +17,7 @@
 - `com.androidide.core`: `IdeApplication`, `Environment`, `IdePreferences`, `SdkManager`, `ProjectInfo`.
 - `com.androidide.project`: `GradleConfigParser`, `ProjectScanner`, `ProjectWorkspace`, `ProjectTemplateGenerator` (JVM fallback), `TemplateProjectCreator` (Compose/template-engine bridge).
 - `com.androidide.compiler`: `BuildService`.
+- `com.androidide.provider`: `IDEDocumentsProvider` ports the reference's SAF `DocumentsProvider` (`${applicationId}.documents`, guarded by `android.permission.MANAGE_DOCUMENTS`, `android.content.action.DOCUMENTS_PROVIDER`). It exposes `Environment.getHome()` (app files dir, including `projects/`) to external apps; document IDs are absolute file paths. `MainActivity.fromTreeUri` resolves tree URIs from `$packageName.documents` (docId = absolute path) and `com.android.externalstorage.documents` (`primary:<path>`).
 - `com.androidide.editor`: `IdeCodeEditor` (Sora 0.23.4), Java/Xml languages, completion, diagnostics, `SchemeAndroidIDE`.
 - `com.androidide.ui`: Compose `MainActivity`, `OnboardingActivity`, `EditorActivity`, `SdkManagerActivity`, `PreferencesActivity`.
 

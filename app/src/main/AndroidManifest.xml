@@ -63,6 +63,21 @@
             android:configChanges="uiMode"
             android:theme="@style/Theme.AndroidIDE" />
 
+        <!-- SAF document provider exposing the IDE's base/source directory to other apps,
+             ported from the reference IDE's IDEDocumentsProvider. Protected by MANAGE_DOCUMENTS:
+             only the system document picker can query it, and apps get access to what the user
+             picks through granted tree/document URIs. -->
+        <provider
+            android:name="com.androidide.provider.IDEDocumentsProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
