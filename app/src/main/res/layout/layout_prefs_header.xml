@@ -11,7 +11,7 @@
         android:layout_height="@dimen/ide_icon_badge"
         android:padding="@dimen/ide_space_8"
         android:src="@mipmap/ic_launcher"
-        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium"
+        app:shapeAppearance="@style/ShapeAppearance.Ide.Corner.Medium"
         xmlns:app="http://schemas.android.com/apk/res-auto" />
 
     <LinearLayout

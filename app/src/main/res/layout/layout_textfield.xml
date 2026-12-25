@@ -17,7 +17,7 @@
 
 <com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:tools="http://schemas.android.com/tools"
-  style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+  style="@style/Widget.Ide.TextInput.Outlined"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
   tools:hint="Project name">

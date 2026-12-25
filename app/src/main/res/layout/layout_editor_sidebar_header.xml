@@ -5,5 +5,5 @@
     android:layout_width="48dp"
     android:layout_height="48dp"
     android:padding="@dimen/ide_space_8"
-    app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium"
+    app:shapeAppearance="@style/ShapeAppearance.Ide.Corner.Medium"
     app:srcCompat="@mipmap/ic_launcher" />

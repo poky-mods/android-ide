@@ -79,7 +79,7 @@ public final class EditorTabsAdapter
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
-            label = itemView.findViewById(R.id.tab_label);
+            label = itemView.findViewById(R.id.tab_name);
             close = itemView.findViewById(R.id.tab_close);
         }
     }

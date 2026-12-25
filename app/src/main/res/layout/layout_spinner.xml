@@ -17,7 +17,7 @@
 
 <com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:tools="http://schemas.android.com/tools"
-  style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+  style="@style/Widget.Ide.TextInput.Filled.ExposedDropdown"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
   tools:hint="Choose value">
