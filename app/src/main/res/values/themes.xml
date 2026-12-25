@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.AndroidIDE" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <!-- Shared base theme. Kept as a separate style so values-night can inherit from it
+         (a style cannot reference itself as its own parent across configurations). -->
+    <style name="Theme.AndroidIDE.Base" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorPrimary">@color/color_primary</item>
         <item name="colorPrimaryDark">@color/color_primary_dark</item>
         <item name="colorAccent">@color/color_accent</item>
@@ -17,6 +19,8 @@
         <item name="android:textColorHint">@color/text_secondary</item>
         <item name="android:divider">@color/divider</item>
     </style>
+
+    <style name="Theme.AndroidIDE" parent="Theme.AndroidIDE.Base" />
 
     <style name="Theme.AndroidIDE.Dark" parent="Theme.AndroidIDE">
         <item name="android:windowLightStatusBar">false</item>
