@@ -120,4 +120,12 @@
     <string name="msg_confirm_open_project">Do you want to open the project at %1$s?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
+
+    <!-- Crash screen (CrashActivity, opened by CrashHandler for uncaught exceptions and ANRs) -->
+    <string name="crash_title">App crashed</string>
+    <string name="crash_copy">COPY</string>
+    <string name="crash_restart">RESTART</string>
+    <string name="crash_exit">EXIT</string>
+    <string name="crash_copied">Crash log copied to clipboard</string>
+    <string name="crash_empty">No crash details were captured.</string>
 </resources>

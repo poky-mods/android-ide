@@ -45,6 +45,14 @@
             android:name="com.androidide.ui.activities.PreferencesActivity"
             android:exported="false" />
 
+        <!-- Crash screen: launched by CrashHandler from the dying process, then restarted by the
+             system in a fresh process. XML layout only, so Compose errors can still be reported. -->
+        <activity
+            android:name="com.androidide.crash.CrashActivity"
+            android:exported="false"
+            android:label="@string/crash_title"
+            android:theme="@style/Theme.AndroidIDE" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

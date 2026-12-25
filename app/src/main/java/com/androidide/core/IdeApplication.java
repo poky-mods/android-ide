@@ -5,6 +5,7 @@ import android.content.res.Configuration;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
+import com.androidide.crash.CrashHandler;
 import com.androidide.project.ProjectWorkspace;
 
 /** Application entry point: initializes directories, preferences, and workspace. */
@@ -15,6 +16,9 @@ public final class IdeApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        // CrashHandler must be first: it installs the uncaught-exception funnel and the ANR
+        // watchdog, and anything installed before it could throw uncaught.
+        CrashHandler.install(this);
         Environment.init(this);
         IdePreferences.init(this);
         com.itsaky.androidide.app.BaseApplication.setInstance(this);

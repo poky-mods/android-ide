@@ -8,6 +8,11 @@
 - Narrow compatibility shims under `com.android.SdkConstants`, `com.android.utils.ILogger`, `com.itsaky.androidide.{app,managers,utils,xml.permissions}` bridge reference-internal APIs; `jdkx.annotation.processing.*`, `jdkx.lang.model.*`, `jdkx.tools.*` and `com.squareup.javapoet.*` are ported verbatim from the reference's `composite-builds/build-deps` instead of using Maven JavaPoet (which requires JDK `javax.lang.model`).
 - `com.androidide.compiler.BuildService` is an extension-point stub for a non-Gradle build pipeline. Gradle `.gradle`/`.gradle.kts` files in user projects are parsed as configuration inputs by `GradleConfigParser`.
 
+## Crash / ANR handling
+- `com.androidide.crash.CrashHandler` is installed first in `IdeApplication.onCreate`; it installs the `Thread.setDefaultUncaughtExceptionHandler` funnel and starts the vendored ANR-WatchDog (`app/src/main/java/com/github/anrwatchdog/*`, copied verbatim from NT Manager). ANR callbacks go through `CrashHandler.handleFatal`, so both crash kinds produce the same report (stack + device/app info + last 150 logcat lines) and open `com.androidide.crash.CrashActivity`.
+- `CrashActivity` deliberately uses the XML layout `app/src/main/res/layout/activity_crash.xml` (viewBinding `ActivityCrashBinding`) and never Compose: it is the screen that must still render when Compose composition fails. Keep it XML.
+- The app module has no ConstraintLayout and no MaterialButtons: the crash layout is a plain `LinearLayout` with `MaterialToolbar` and AppCompat `Button`s styled with `?android:attr/borderlessButtonStyle`.
+
 ## Architecture
 - `com.androidide.core`: `IdeApplication`, `Environment`, `IdePreferences`, `SdkManager`, `ProjectInfo`.
 - `com.androidide.project`: `GradleConfigParser`, `ProjectScanner`, `ProjectWorkspace`, `ProjectTemplateGenerator` (JVM fallback), `TemplateProjectCreator` (Compose/template-engine bridge).
