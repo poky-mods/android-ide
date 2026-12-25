@@ -23,7 +23,7 @@ import com.itsaky.androidide.templates.base.ModuleTemplateBuilder
 import com.squareup.javapoet.ClassName
 import com.squareup.javapoet.JavaFile
 import com.squareup.javapoet.TypeSpec
-import javax.lang.model.element.Modifier
+import jdkx.lang.model.element.Modifier
 
 /**
  * Utility for building/writing source files.

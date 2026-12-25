@@ -110,7 +110,6 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.fragment:fragment-ktx:1.8.4")
     implementation("com.google.android.flexbox:flexbox:3.0.0")
-    implementation("com.squareup:javapoet:1.13.0")
     implementation("com.google.guava:guava:32.1.3-android")
     implementation("com.google.auto.service:auto-service-annotations:1.1.1")
     kapt("com.google.auto.service:auto-service:1.1.1")

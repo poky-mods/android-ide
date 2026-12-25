@@ -31,7 +31,7 @@ import com.itsaky.androidide.templates.ParameterConstraint.PACKAGE
 import com.itsaky.androidide.templates.base.util.isValidModuleName
 import com.itsaky.androidide.templates.impl.R.string
 import com.itsaky.androidide.utils.AndroidUtils
-import javax.lang.model.SourceVersion
+import jdkx.lang.model.SourceVersion
 import java.io.File
 
 /**
