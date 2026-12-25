@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="theme_labels">
-        <item>System</item>
+        <item>Follow system</item>
         <item>Light</item>
         <item>Dark</item>
     </string-array>
@@ -9,5 +9,57 @@
         <item>system</item>
         <item>light</item>
         <item>dark</item>
+    </string-array>
+
+    <string-array name="color_scheme_labels">
+        <item>Follow UI mode</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="color_scheme_values">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
+
+    <string-array name="tab_size_labels">
+        <item>2</item>
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+    </string-array>
+    <string-array name="tab_size_values">
+        <item>2</item>
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+    </string-array>
+
+    <string-array name="sdk_platform_labels">
+        <item>Android API 30 (default)</item>
+        <item>Android API 31</item>
+        <item>Android API 32</item>
+        <item>Android API 33</item>
+        <item>Android API 34</item>
+        <item>Android API 35</item>
+    </string-array>
+    <string-array name="sdk_platform_values">
+        <item>30</item>
+        <item>31</item>
+        <item>32</item>
+        <item>33</item>
+        <item>34</item>
+        <item>35</item>
+    </string-array>
+
+    <string-array name="xml_empty_elements_labels">
+        <item>Collapse</item>
+        <item>Expand</item>
+        <item>Preserve</item>
+    </string-array>
+    <string-array name="xml_empty_elements_values">
+        <item>Collapse</item>
+        <item>Expand</item>
+        <item>Preserve</item>
     </string-array>
 </resources>

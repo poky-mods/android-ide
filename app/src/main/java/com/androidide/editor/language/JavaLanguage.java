@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 
+import com.androidide.core.IdePreferences;
 import com.androidide.editor.completion.SymbolIndex;
 
 import java.util.List;
@@ -39,14 +40,25 @@ public final class JavaLanguage extends IdeLanguage {
         String prefix = SymbolIndex.prefixBefore(source.toString(), position.line, position.column);
         List<String> suggestions = symbolIndex.suggestionsFor(
                 source.toString(), position.line, position.column, prefix);
+        boolean matchLower = IdePreferences.isCompletionsMatchLower();
+        boolean lowerPrefix = !prefix.isEmpty() && Character.isLowerCase(prefix.charAt(0));
         for (String item : suggestions) {
             publisher.checkCancelled();
             boolean isType = !item.isEmpty() && Character.isUpperCase(item.charAt(0));
+            if (!matchLower && lowerPrefix && isType) {
+                continue;
+            }
             publisher.addItem(new SimpleCompletionItem(item,
                     isType ? "class / interface" : "symbol", prefix.length(), item)
                     .kind(isType ? CompletionItemKind.Class : CompletionItemKind.Variable));
         }
         publisher.updateList(true);
+    }
+
+    @Override
+    protected io.github.rosemoe.sora.lang.format.Formatter createFormatter() {
+        int indent = IdePreferences.isGoogleJavaStyle() ? 2 : IdePreferences.getTabSize();
+        return new IndentFormatter(indent, false);
     }
 
     @Override

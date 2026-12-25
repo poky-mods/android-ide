@@ -13,6 +13,9 @@
     <color name="background">#FAFBFC</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_alt">#F0F3F7</color>
+    <color name="surface_dim">#DCE3EC</color>
+    <color name="surface_container">#F3F6FA</color>
+    <color name="search_bar_bg">#F0F3F7</color>
     <color name="text_primary">#1C2430</color>
     <color name="text_secondary">#4E5B6B</color>
     <color name="divider">#D8E0E8</color>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/prefs_category_sdk">
+        <Preference
+            app:key="prefs_sdk_open_manager"
+            app:title="@string/menu_sdk_manager"
+            app:summary="@string/prefs_sdk_manager_summary"
+            app:icon="@drawable/ic_android" />
+
+        <ListPreference
+            app:key="default_sdk"
+            app:title="@string/prefs_default_sdk"
+            app:summary="@string/prefs_default_sdk_summary"
+            app:icon="@drawable/ic_min_sdk"
+            app:entries="@array/sdk_platform_labels"
+            app:entryValues="@array/sdk_platform_values"
+            app:defaultValue="30"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            app:key="build_tools_version"
+            app:title="@string/prefs_build_tools_version"
+            app:summary="@string/prefs_build_tools_version_summary"
+            app:icon="@drawable/ic_gradle"
+            app:defaultValue="30.0.3"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            app:key="sdk_repo_base"
+            app:title="@string/prefs_sdk_repo_base"
+            app:summary="@string/prefs_sdk_repo_base_summary"
+            app:icon="@drawable/ic_website"
+            app:defaultValue="https://dl.google.com/android/repository"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

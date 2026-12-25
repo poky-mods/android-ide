@@ -50,4 +50,10 @@ public final class ProjectExplorerFragment extends Fragment {
             adapter.setRoot(IdeApplication.getWorkspace().getRootDir());
         }
     }
+
+    public void filter(String query) {
+        if (adapter != null) {
+            adapter.filter(query);
+        }
+    }
 }

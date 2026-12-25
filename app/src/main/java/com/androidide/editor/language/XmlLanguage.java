@@ -64,6 +64,11 @@ public final class XmlLanguage extends IdeLanguage {
         publisher.updateList(true);
     }
 
+    @Override
+    protected io.github.rosemoe.sora.lang.format.Formatter createFormatter() {
+        return new IdeXmlFormatter();
+    }
+
     private static SymbolPairMatch buildSymbolPairs() {
         SymbolPairMatch pairs = new SymbolPairMatch.DefaultSymbolPairs();
         pairs.putPair('"', new SymbolPairMatch.SymbolPair("\"", "\""));

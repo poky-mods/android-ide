@@ -2,27 +2,64 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/action_search"
-        android:title="@string/menu_search"
-        app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_save"
-        android:title="@string/menu_save"
-        app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_build"
-        android:title="@string/menu_build"
+        android:id="@+id/action_undo"
+        android:icon="@drawable/ic_undo"
+        android:title="@string/menu_undo"
         app:showAsAction="always" />
     <item
+        android:id="@+id/action_redo"
+        android:icon="@drawable/ic_redo"
+        android:title="@string/menu_redo"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/menu_search"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_format"
+        android:icon="@drawable/ic_format_code"
+        android:title="@string/menu_format"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_save"
+        android:icon="@drawable/ic_save"
+        android:title="@string/menu_save"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_build"
+        android:icon="@drawable/ic_run"
+        android:title="@string/menu_build"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_close_others"
+        android:icon="@drawable/ic_close_others"
+        android:title="@string/menu_close_others"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_close_all"
+        android:icon="@drawable/ic_close_all"
+        android:title="@string/menu_close_all"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_project_settings"
+        android:icon="@drawable/ic_info"
         android:title="@string/menu_project_settings"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_sdk_manager"
+        android:icon="@drawable/ic_android"
         android:title="@string/menu_sdk_manager"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_reload_scheme"
+        android:icon="@drawable/ic_color_scheme"
+        android:title="@string/menu_reload_scheme"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_preferences"
+        android:icon="@drawable/ic_settings"
         android:title="@string/menu_preferences"
         app:showAsAction="never" />
 </menu>

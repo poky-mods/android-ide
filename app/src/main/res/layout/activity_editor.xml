@@ -1,145 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Reference-style editor shell: dimmed DrawerLayout, rounded content card and rail sidebar. -->
 <androidx.drawerlayout.widget.DrawerLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/editor_drawer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="@color/surface_dim">
 
-    <LinearLayout
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/content_card"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        app:cardBackgroundColor="@color/surface"
+        app:cardCornerRadius="@dimen/editor_container_corners"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/editor_toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/surface" />
+        <include
+            android:id="@+id/content"
+            layout="@layout/content_editor" />
+    </com.google.android.material.card.MaterialCardView>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/editor_tabs"
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:background="@color/surface_alt"
-            android:paddingHorizontal="4dp" />
-
-        <LinearLayout
-            android:id="@+id/search_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@color/surface"
-            android:divider="@color/divider"
-            android:showDividers="middle"
-            android:padding="8dp"
-            android:visibility="gone">
-
-            <EditText
-                android:id="@+id/search_input"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/search_hint"
-                android:inputType="text" />
-
-            <EditText
-                android:id="@+id/replace_input"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/replace_hint"
-                android:inputType="text" />
-
-            <Button
-                android:id="@+id/search_next"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Find"
-                android:textColor="@color/color_accent" />
-
-            <Button
-                android:id="@+id/replace_one"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Replace"
-                android:textColor="@color/color_accent" />
-
-            <Button
-                android:id="@+id/search_close"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minWidth="0dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:text="×"
-                android:textColor="@color/text_secondary" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/divider" />
-
-        <com.androidide.editor.IdeCodeEditor
-            android:id="@+id/code_editor"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/divider" />
-
-        <TextView
-            android:id="@+id/editor_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/surface"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp"
-            android:textSize="12sp"
-            android:textColor="@color/text_secondary" />
-
-        <fragment
-            android:id="@+id/bottom_sheet_fragment"
-            android:name="com.androidide.ui.fragments.BottomSheetFragment"
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:tag="bottom_sheet" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="280dp"
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/startNav"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:orientation="vertical"
-        android:background="@color/surface">
+        app:elevation="8dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:gravity="center_vertical"
-            android:paddingStart="16dp"
-            android:text="@string/explorer_title"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/divider" />
-
-        <fragment
-            android:id="@+id/explorer_fragment"
-            android:name="com.androidide.ui.fragments.ProjectExplorerFragment"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:tag="explorer" />
-    </LinearLayout>
+        <include
+            android:id="@+id/sidebar"
+            layout="@layout/layout_editor_sidebar" />
+    </com.google.android.material.navigation.NavigationView>
 </androidx.drawerlayout.widget.DrawerLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/idepref_editor_paintingflags_title">
+        <SwitchPreferenceCompat
+            app:key="editor_ws_leading"
+            app:title="@string/prefs_ws_leading"
+            app:summary="@string/prefs_ws_leading_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="editor_ws_inner"
+            app:title="@string/prefs_ws_inner"
+            app:summary="@string/prefs_ws_inner_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="editor_ws_trailing"
+            app:title="@string/prefs_ws_trailing"
+            app:summary="@string/prefs_ws_trailing_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="editor_ws_empty_line"
+            app:title="@string/prefs_ws_empty_line"
+            app:summary="@string/prefs_ws_empty_line_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="editor_line_break"
+            app:title="@string/prefs_line_break"
+            app:summary="@string/prefs_line_break_summary"
+            app:defaultValue="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/editor_drawer_width"
+    android:layout_height="match_parent"
+    android:background="@color/surface_container">
+
+    <com.google.android.material.navigationrail.NavigationRailView
+        android:id="@+id/sidebar_navigation"
+        android:layout_width="@dimen/editor_rail_width"
+        android:layout_height="0dp"
+        app:headerLayout="@layout/layout_editor_sidebar_header"
+        app:labelVisibilityMode="unlabeled"
+        app:menu="@menu/menu_editor_sidebar"
+        app:menuGravity="bottom"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/sidebar_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/ide_space_12"
+        android:layout_marginTop="@dimen/ide_space_16"
+        android:layout_marginBottom="@dimen/ide_space_8"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/msg_file_tree"
+        android:textAppearance="@style/TextAppearance.Ide.TitleMedium"
+        app:layout_constraintBottom_toTopOf="@id/editor_sidebar_fragment"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/sidebar_navigation"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <fragment
+        android:id="@+id/editor_sidebar_fragment"
+        android:name="com.androidide.ui.fragments.EditorSidebarFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:tag="editor_sidebar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/sidebar_navigation"
+        app:layout_constraintTop_toBottomOf="@id/sidebar_title" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -4,6 +4,8 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 
+import com.androidide.core.IdePreferences;
+
 import io.github.rosemoe.sora.lang.Language;
 import io.github.rosemoe.sora.lang.analysis.AnalyzeManager;
 import io.github.rosemoe.sora.lang.completion.CompletionCancelledException;
@@ -18,7 +20,7 @@ import io.github.rosemoe.sora.widget.SymbolPairMatch;
 public abstract class IdeLanguage implements Language {
 
     protected final AnalyzeManager analyzeManager;
-    protected final Formatter formatter;
+    protected Formatter formatter;
     protected final SymbolPairMatch symbolPairs;
     protected final NewlineHandler[] newlineHandlers;
 
@@ -28,6 +30,20 @@ public abstract class IdeLanguage implements Language {
         this.formatter = formatter;
         this.symbolPairs = symbolPairs;
         this.newlineHandlers = newlineHandlers;
+    }
+
+    /** Creates a fresh formatter honoring the current preferences. */
+    protected Formatter createFormatter() {
+        return new IndentFormatter(IdePreferences.getTabSize(), false);
+    }
+
+    /** Called when formatting/indentation preferences change. */
+    public void onPreferencesChanged() {
+        Formatter old = formatter;
+        formatter = createFormatter();
+        if (old != null) {
+            old.destroy();
+        }
     }
 
     @NonNull
@@ -63,15 +79,16 @@ public abstract class IdeLanguage implements Language {
                 break;
             }
         }
+        int step = IdePreferences.isGoogleJavaStyle() ? 2 : IdePreferences.getTabSize();
         if (column > 0 && text.charAt(column - 1) == '{') {
-            indent += 4;
+            indent += step;
         }
         return indent;
     }
 
     @Override
     public boolean useTab() {
-        return false;
+        return !IdePreferences.isUseSoftTab();
     }
 
     @NonNull
@@ -93,6 +110,8 @@ public abstract class IdeLanguage implements Language {
     @Override
     public void destroy() {
         analyzeManager.destroy();
-        formatter.destroy();
+        if (formatter != null) {
+            formatter.destroy();
+        }
     }
 }

@@ -3,10 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/menu_sdk_manager"
+        android:icon="@drawable/ic_android"
         android:title="@string/menu_sdk_manager"
-        app:showAsAction="never" />
+        app:showAsAction="always" />
     <item
         android:id="@+id/menu_preferences"
+        android:icon="@drawable/ic_settings"
         android:title="@string/menu_preferences"
-        app:showAsAction="never" />
+        app:showAsAction="always" />
 </menu>

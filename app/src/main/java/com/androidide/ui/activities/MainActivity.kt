@@ -2,6 +2,9 @@ package com.androidide.ui.activities
 
 import android.content.Intent
 import android.net.Uri
+import android.view.LayoutInflater
+import android.widget.ScrollView
+import android.widget.TextView
 import android.os.Bundle
 import android.provider.DocumentsContract
 import android.view.Menu
@@ -266,10 +269,75 @@ class MainActivity : BaseIdeActivity() {
             0 -> navigateTo(SCREEN_TEMPLATE_LIST)
             1 -> openFolderLauncher.launch(null)
             2 -> showCloneDialog()
-            3 -> Toast.makeText(this, R.string.bottom_empty, Toast.LENGTH_SHORT).show()
+            3 -> showTerminalDialog()
             4 -> startActivity(Intent(this, PreferencesActivity::class.java))
-            5, 6 -> Toast.makeText(this, R.string.app_name, Toast.LENGTH_SHORT).show()
+            5 -> openUrl(R.string.url_donate)
+            6 -> openUrl(R.string.url_docs)
         }
+    }
+
+    private fun openUrl(urlRes: Int) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(urlRes))))
+        } catch (_: Exception) {
+            Toast.makeText(this, R.string.msg_no_browser, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Working shell dialog so the home screen's Terminal shortcut is functional. */
+    private fun showTerminalDialog() {
+        val view = LayoutInflater.from(this).inflate(R.layout.dialog_terminal, null)
+        val output = view.findViewById<TextView>(R.id.dialog_terminal_output)
+        val scroll = view.findViewById<ScrollView>(R.id.dialog_terminal_scroll)
+        val input = view.findViewById<EditText>(R.id.dialog_terminal_input)
+
+        fun runCommand() {
+            val command = input.text.toString().trim()
+            if (command.isEmpty()) return
+            input.setText("")
+            output.append("$ $command\n")
+            val cwd = Environment.getHome()
+            TaskRunner.run({
+                val shell = if (IdePreferences.isUseSystemShell()) "/system/bin/sh" else "/system/bin/mksh"
+                val process = ProcessBuilder(shell, "-c", command)
+                    .directory(cwd)
+                    .redirectErrorStream(true)
+                    .start()
+                val sb = StringBuilder()
+                process.inputStream.bufferedReader().useLines { lines ->
+                    lines.forEach { sb.append(it).append('\n') }
+                }
+                process.waitFor()
+                sb.toString()
+            }, object : TaskRunner.ResultCallback<String> {
+                override fun onSuccess(result: String) {
+                    output.append(result)
+                    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+                }
+
+                override fun onError(error: Throwable) {
+                    output.append(error.message ?: error.toString())
+                    output.append('\n')
+                    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+                }
+            })
+        }
+
+        view.findViewById<View>(R.id.dialog_terminal_run).setOnClickListener { runCommand() }
+        input.setOnEditorActionListener { _, _, event ->
+            val enter = event != null && event.keyCode == android.view.KeyEvent.KEYCODE_ENTER &&
+                event.action == android.view.KeyEvent.ACTION_DOWN
+            if (enter) {
+                runCommand()
+                true
+            } else {
+                false
+            }
+        }
+        AlertDialog.Builder(this)
+            .setView(view)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     private fun createProject(template: Template<*>) {
@@ -298,13 +366,17 @@ class MainActivity : BaseIdeActivity() {
     }
 
     private fun openLastProject() {
-        if (lastProjectPrompted) return
+        if (lastProjectPrompted || !IdePreferences.isOpenLastProject()) return
         val recent = IdePreferences.getRecentProjects()
         if (recent.isEmpty()) return
         val dir = File(recent[0])
         if (dir.isDirectory()) {
             lastProjectPrompted = true
-            AlertDialog.Builder(this)
+            if (!IdePreferences.isConfirmProjectOpen()) {
+                openProject(dir)
+                return
+            }
+            MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.title_confirm_open_project)
                 .setMessage(getString(R.string.msg_confirm_open_project, dir.absolutePath))
                 .setPositiveButton(R.string.yes) { _, _ -> openProject(dir) }
@@ -329,7 +401,7 @@ class MainActivity : BaseIdeActivity() {
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
                     android.text.InputType.TYPE_TEXT_VARIATION_URI
         }
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.git_clone_repo)
             .setView(input)
             .setPositiveButton(R.string.action_clone) { _, _ ->

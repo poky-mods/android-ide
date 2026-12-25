@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/sidebar_file_tree"
+        android:icon="@drawable/ic_folder"
+        android:title="@string/msg_file_tree" />
+    <item
+        android:id="@+id/sidebar_build_variants"
+        android:icon="@drawable/ic_android"
+        android:title="@string/title_build_variants" />
+    <item
+        android:id="@+id/sidebar_terminal"
+        android:icon="@drawable/ic_terminal"
+        android:title="@string/title_terminal" />
+    <item
+        android:id="@+id/sidebar_preferences"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/msg_preferences" />
+    <item
+        android:id="@+id/sidebar_close_project"
+        android:icon="@drawable/ic_close"
+        android:title="@string/title_close_project" />
+</menu>

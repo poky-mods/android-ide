@@ -13,9 +13,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.androidide.R;
-import com.androidide.util.BuildLog;
 import com.androidide.ui.adapters.BuildLogAdapter;
+import com.androidide.util.BuildLog;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Bottom panel hosting build output, diagnostics, app log, and terminal output. */
@@ -28,6 +29,7 @@ public final class BottomSheetFragment extends Fragment {
     private final BuildLogAdapter adapter = new BuildLogAdapter();
     private final BuildLog buildLog = new BuildLog();
     private final StringBuilder terminalOutput = new StringBuilder();
+    private final List<BuildLog.Entry> diagnostics = new ArrayList<>();
     private Tab currentTab = Tab.BUILD;
     private TextView emptyView;
 
@@ -45,7 +47,7 @@ public final class BottomSheetFragment extends Fragment {
         view.findViewById(R.id.tab_diagnostics).setOnClickListener(v -> selectTab(Tab.DIAGNOSTICS));
         view.findViewById(R.id.tab_app_log).setOnClickListener(v -> selectTab(Tab.APP_LOG));
         view.findViewById(R.id.tab_terminal).setOnClickListener(v -> selectTab(Tab.TERMINAL));
-        selectTab(Tab.BUILD);
+        selectTab(currentTab);
         return view;
     }
 
@@ -60,6 +62,10 @@ public final class BottomSheetFragment extends Fragment {
             view.findViewById(id).setSelected(id == tabId(tab));
         }
         refresh();
+    }
+
+    public Tab getCurrentTab() {
+        return currentTab;
     }
 
     private static int tabId(Tab tab) {
@@ -82,9 +88,10 @@ public final class BottomSheetFragment extends Fragment {
     }
 
     public void setDiagnostics(List<BuildLog.Entry> entries) {
+        diagnostics.clear();
+        diagnostics.addAll(entries);
         if (currentTab == Tab.DIAGNOSTICS) {
-            adapter.setEntries(entries);
-            updateEmpty(entries.isEmpty());
+            refresh();
         }
     }
 
@@ -99,33 +106,60 @@ public final class BottomSheetFragment extends Fragment {
         return buildLog;
     }
 
-    private void refresh() {
+    /** Clears the output of the currently visible tab. */
+    public void clearOutput() {
         switch (currentTab) {
             case BUILD:
-                adapter.setEntries(buildLog.getEntries());
-                updateEmpty(buildLog.getEntries().isEmpty());
+                buildLog.clear();
                 break;
             case DIAGNOSTICS:
-                adapter.setEntries(buildLog.getDiagnostics());
-                updateEmpty(buildLog.getDiagnostics().isEmpty());
-                break;
-            case APP_LOG:
-                adapter.setEntries(new java.util.ArrayList<>());
-                updateEmpty(true);
+                diagnostics.clear();
                 break;
             case TERMINAL:
+                terminalOutput.setLength(0);
+                break;
+            case APP_LOG:
+            default:
+                break;
+        }
+        refresh();
+    }
+
+    /** Returns the currently visible output as shareable text. */
+    public String getOutputText() {
+        StringBuilder out = new StringBuilder();
+        List<BuildLog.Entry> entries = visibleEntries();
+        for (BuildLog.Entry entry : entries) {
+            out.append(entry.message).append('\n');
+        }
+        return out.toString();
+    }
+
+    private List<BuildLog.Entry> visibleEntries() {
+        switch (currentTab) {
+            case BUILD:
+                return buildLog.getEntries();
+            case DIAGNOSTICS:
+                return diagnostics;
+            case TERMINAL: {
                 BuildLog log = new BuildLog();
                 for (String line : terminalOutput.toString().split("\\R")) {
                     if (!line.isEmpty()) {
                         log.info(line);
                     }
                 }
-                adapter.setEntries(log.getEntries());
-                updateEmpty(log.getEntries().isEmpty());
-                break;
+                return log.getEntries();
+            }
+            case APP_LOG:
             default:
-                break;
+                return new ArrayList<>();
         }
+    }
+
+    private void refresh() {
+        List<BuildLog.Entry> entries = visibleEntries();
+        adapter.setEntries(entries);
+        updateEmpty(entries.isEmpty());
     }
 
     private void updateEmpty(boolean empty) {

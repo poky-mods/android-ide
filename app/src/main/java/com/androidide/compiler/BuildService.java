@@ -44,7 +44,8 @@ public final class BuildService {
             ProjectInfo info = com.androidide.project.GradleConfigParser.parse(projectRoot);
             log.info("applicationId: " + info.getEffectiveApplicationId());
             log.info("compileSdk: " + info.compileSdk + ", minSdk: " + info.minSdk
-                    + ", targetSdk: " + info.targetSdk + ", variant: " + variant);
+                    + ", targetSdk: " + info.targetSdk + ", variant: " + variant
+                    + ", buildTools: " + com.androidide.core.IdePreferences.getBuildToolsVersion());
             for (String warning : info.unsupportedFeatures) {
                 log.warning("Gradle config: " + warning);
             }

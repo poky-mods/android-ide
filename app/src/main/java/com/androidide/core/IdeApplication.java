@@ -6,10 +6,14 @@ import android.content.res.Configuration;
 import com.androidide.crash.CrashHandler;
 import com.androidide.project.ProjectWorkspace;
 
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
 /** Application entry point: initializes directories, preferences, and workspace. */
 public final class IdeApplication extends Application {
 
     private static ProjectWorkspace workspace;
+    private static final List<Runnable> PREFERENCE_LISTENERS = new CopyOnWriteArrayList<>();
 
     @Override
     public void onCreate() {
@@ -36,5 +40,20 @@ public final class IdeApplication extends Application {
 
     public static void applyTheme() {
         UiTheme.apply();
+    }
+
+    /** Notifies live screens (such as the editor) that preferences changed. */
+    public static void addPreferencesListener(Runnable listener) {
+        PREFERENCE_LISTENERS.add(listener);
+    }
+
+    public static void removePreferencesListener(Runnable listener) {
+        PREFERENCE_LISTENERS.remove(listener);
+    }
+
+    public static void notifyPreferencesChanged() {
+        for (Runnable listener : PREFERENCE_LISTENERS) {
+            listener.run();
+        }
     }
 }

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/prefs_editor_category_appearance">
+        <com.androidide.ui.preferences.TextSizePreference
+            app:key="font_size"
+            app:title="@string/idepref_editor_fontsize_title"
+            app:summary="@string/idepref_editor_fontsize_summary"
+            app:icon="@drawable/ic_text_size"
+            app:dialogTitle="@string/title_change_text_size"
+            app:dialogMessage="@string/msg_editor_font_size"
+            app:defaultValue="14" />
+
+        <ListPreference
+            app:key="editor_color_scheme"
+            app:title="@string/idepref_editor_colorScheme"
+            app:summary="@string/idepref_editor_colorScheme_summary"
+            app:icon="@drawable/ic_color_scheme"
+            app:entries="@array/color_scheme_labels"
+            app:entryValues="@array/color_scheme_values"
+            app:defaultValue="system"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_use_custom_font"
+            app:title="@string/idepref_customFont_title"
+            app:summary="@string/idepref_customFont_summary"
+            app:icon="@drawable/ic_custom_font"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_font_ligatures"
+            app:title="@string/idepref_editor_ligatures_title"
+            app:summary="@string/idepref_editor_ligatures_summary"
+            app:icon="@drawable/ic_font_ligatures"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="line_numbers"
+            app:title="@string/prefs_line_numbers"
+            app:summary="@string/prefs_line_numbers_summary"
+            app:icon="@drawable/ic_tab"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_pin_line_numbers"
+            app:title="@string/idepref_editor_pinLineNumbers_title"
+            app:summary="@string/idepref_editor_pinLineNumbers_summary"
+            app:icon="@drawable/ic_pin"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_highlight_current_line"
+            app:title="@string/prefs_highlight_current_line"
+            app:summary="@string/prefs_highlight_current_line_summary"
+            app:icon="@drawable/ic_drawing"
+            app:defaultValue="true" />
+
+        <PreferenceScreen
+            app:key="prefs_screen_nonprintable"
+            app:title="@string/idepref_editor_paintingflags_title"
+            app:summary="@string/idepref_editor_paintingflags_summary"
+            app:icon="@drawable/ic_drawing"
+            app:fragment="com.androidide.ui.activities.PreferencesActivity$NonPrintablePrefsFragment" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/prefs_editor_category_behavior">
+        <ListPreference
+            app:key="tab_size"
+            app:title="@string/title_tab_size"
+            app:summary="@string/msg_tab_size"
+            app:icon="@drawable/ic_tab"
+            app:entries="@array/tab_size_labels"
+            app:entryValues="@array/tab_size_values"
+            app:defaultValue="4"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_use_soft_tab"
+            app:title="@string/idepref_editor_useSoftTabs_title"
+            app:summary="@string/idepref_editor_useSoftTabs_summary"
+            app:icon="@drawable/ic_space"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="word_wrap"
+            app:title="@string/prefs_word_wrap"
+            app:summary="@string/prefs_word_wrap_summary"
+            app:icon="@drawable/ic_wrap_text"
+            app:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_auto_save"
+            app:title="@string/idepref_editor_autoSave_title"
+            app:summary="@string/idepref_editor_autoSave_summary"
+            app:icon="@drawable/ic_save"
+            app:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_delete_empty_lines"
+            app:title="@string/idepref_deleteEmptyLines_title"
+            app:summary="@string/idepref_deleteEmptyLines_summary"
+            app:icon="@drawable/ic_backspace"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_delete_tabs"
+            app:title="@string/idepref_deleteTabs_title"
+            app:summary="@string/idepref_deleteTabs_summary"
+            app:icon="@drawable/ic_backspace"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_sticky_scroll"
+            app:title="@string/idepref_editor_stickScroll_title"
+            app:summary="@string/idepref_editor_stickyScroll_summary"
+            app:icon="@drawable/ic_sticky_scroll"
+            app:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_use_magnifier"
+            app:title="@string/idepref_editor_use_magnifier_title"
+            app:summary="@string/idepref_editor_use_magnifier_summary"
+            app:icon="@drawable/ic_loupe"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_use_icu"
+            app:title="@string/idepref_useIcu_title"
+            app:summary="@string/idepref_useIcu_summary"
+            app:icon="@drawable/ic_expand_selection"
+            app:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_visible_password"
+            app:title="@string/idepref_visiblePassword_title"
+            app:summary="@string/idepref_visiblePassword_summary"
+            app:icon="@drawable/ic_password_input"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_cursor_animation"
+            app:title="@string/prefs_cursor_animation"
+            app:summary="@string/prefs_cursor_animation_summary"
+            app:icon="@drawable/ic_keyboard"
+            app:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/prefs_editor_category_diagnostics">
+        <SwitchPreferenceCompat
+            app:key="show_diagnostics"
+            app:title="@string/prefs_diagnostics"
+            app:summary="@string/prefs_diagnostics_summary"
+            app:icon="@drawable/ic_compilation_error"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="editor_completions_match_lower"
+            app:title="@string/idepref_java_matchLower_title"
+            app:summary="@string/idepref_java_matchLower_summary"
+            app:icon="@drawable/ic_text_lower"
+            app:defaultValue="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

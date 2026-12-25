@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/prefs_category_java">
+        <SwitchPreferenceCompat
+            app:key="java_google_code_style"
+            app:title="@string/idepref_java_useGoogleStyle_title"
+            app:summary="@string/idepref_java_useGoogleStyle_summary"
+            app:icon="@drawable/ic_format_code"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="java_diagnostics_enabled"
+            app:title="@string/idepref_java_diagnosticEnabled_title"
+            app:summary="@string/idepref_java_diagnosticsEnabled_summary"
+            app:icon="@drawable/ic_compilation_error"
+            app:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/prefs_category_xml">
+        <SwitchPreferenceCompat
+            app:key="xml_trim_final_new_line"
+            app:title="@string/idepref_xml_trimFinalNewLine_title"
+            app:summary="@string/idepref_xml_trimFinalNewLine_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="xml_insert_final_new_line"
+            app:title="@string/idepref_xml_insertFinalNewLine_title"
+            app:summary="@string/idepref_xml_insertFinalNewLine_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
+            app:key="xml_split_attributes"
+            app:title="@string/idepref_xml_splitAttributes_title"
+            app:summary="@string/idepref_xml_splitAttributes_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
+            app:key="xml_join_cdata_lines"
+            app:title="@string/idepref_xml_joinCDataLines_title"
+            app:summary="@string/idepref_xml_joinCDataLines_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="xml_join_comment_lines"
+            app:title="@string/idepref_xml_joinComment_title"
+            app:summary="@string/idepref_xml_joinComment_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
+            app:key="xml_join_content_lines"
+            app:title="@string/idepref_xml_joinContent_title"
+            app:summary="@string/idepref_xml_joinContent_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="xml_space_before_empty_close_tag"
+            app:title="@string/idepref_xml_spaceBeforeEmptyClose_title"
+            app:summary="@string/idepref_xml_spaceBeforeEmptyClose_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
+            app:key="xml_preserve_empty_content"
+            app:title="@string/idepref_xml_preserveEmptyContent_title"
+            app:summary="@string/idepref_xml_preserveEmptyContent_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
+            app:key="xml_preserve_attribute_line_breaks"
+            app:title="@string/idepref_xml_preserveAttrLineBreaks_title"
+            app:summary="@string/idepref_xml_preserveAttrLineBreaks_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
+            app:key="xml_closing_bracket_new_line"
+            app:title="@string/idepref_xml_closingBrackNewLine_title"
+            app:summary="@string/idepref_xml_closingBrackNewLine_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:key="xml_trim_trailing_whitespace"
+            app:title="@string/idepref_xml_trimTrailingWs_title"
+            app:summary="@string/idepref_xml_trimTrailingWs_summary"
+            app:defaultValue="true" />
+        <EditTextPreference
+            app:key="xml_max_line_width"
+            app:title="@string/idepref_maxLineWidth_title"
+            app:summary="@string/idepref_maxLineWidth_summary"
+            app:defaultValue="80"
+            app:useSimpleSummaryProvider="true"
+            app:inputType="number" />
+        <EditTextPreference
+            app:key="xml_preserved_new_lines"
+            app:title="@string/idepref_preservedNewLines_title"
+            app:summary="@string/idepref_preservedNewLines_summary"
+            app:defaultValue="2"
+            app:useSimpleSummaryProvider="true"
+            app:inputType="number" />
+        <EditTextPreference
+            app:key="xml_split_attributes_indent_size"
+            app:title="@string/idepref_splitAttrIndentSize_title"
+            app:summary="@string/idepref_splitAttrIndentSize_summary"
+            app:defaultValue="2"
+            app:useSimpleSummaryProvider="true"
+            app:inputType="number" />
+        <ListPreference
+            app:key="xml_empty_elements_behavior"
+            app:title="@string/idepref_emptyElements_title"
+            app:summary="@string/idepref_emptyElements_summary"
+            app:entries="@array/xml_empty_elements_labels"
+            app:entryValues="@array/xml_empty_elements_values"
+            app:defaultValue="Collapse"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

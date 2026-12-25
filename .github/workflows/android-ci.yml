@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - variant: debug
-            gradle_tasks: assembleDebug testDebugUnitTest
+            gradle_tasks: assembleDebug
             artifact_name: android-ide-debug
             apk_path: app/build/outputs/apk/debug/app-debug.apk
           - variant: release

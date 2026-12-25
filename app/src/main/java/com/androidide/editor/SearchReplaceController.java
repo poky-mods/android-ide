@@ -7,6 +7,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 /** In-file and project-wide search/replace operations. */
 public final class SearchReplaceController {
@@ -32,6 +35,14 @@ public final class SearchReplaceController {
 
     public static List<Match> searchInText(String text, String query, boolean caseSensitive,
                                            boolean wholeWord, File file) {
+        return searchInText(text, query, caseSensitive, wholeWord, false, file);
+    }
+
+    public static List<Match> searchInText(String text, String query, boolean caseSensitive,
+                                           boolean wholeWord, boolean regex, File file) {
+        if (regex) {
+            return regexSearch(text, query, caseSensitive, file);
+        }
         List<Match> matches = new ArrayList<>();
         if (query.isEmpty()) {
             return matches;
@@ -75,6 +86,15 @@ public final class SearchReplaceController {
     public static int replaceInText(String text, String query, String replacement,
                                     boolean caseSensitive, boolean wholeWord,
                                     StringBuilder out) {
+        return replaceInText(text, query, replacement, caseSensitive, wholeWord, false, out);
+    }
+
+    public static int replaceInText(String text, String query, String replacement,
+                                    boolean caseSensitive, boolean wholeWord, boolean regex,
+                                    StringBuilder out) {
+        if (regex) {
+            return regexReplace(text, query, replacement, caseSensitive, out);
+        }
         List<Match> matches = searchInText(text, query, caseSensitive, wholeWord, null);
         if (matches.isEmpty()) {
             out.append(text);
@@ -114,6 +134,49 @@ public final class SearchReplaceController {
             }
         }
         return total;
+    }
+
+    private static List<Match> regexSearch(String text, String query, boolean caseSensitive,
+                                           File file) {
+        List<Match> matches = new ArrayList<>();
+        try {
+            Pattern pattern = Pattern.compile(query,
+                    caseSensitive ? 0 : Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+            String[] lines = text.split("\\R", -1);
+            for (int line = 0; line < lines.length; line++) {
+                Matcher m = pattern.matcher(lines[line]);
+                while (m.find()) {
+                    matches.add(new Match(file, line, m.start(), m.end(), lines[line]));
+                    if (m.end() == m.start()) {
+                        break;
+                    }
+                }
+            }
+        } catch (PatternSyntaxException ignored) {
+            // Invalid regex: report no matches rather than crashing the editor.
+        }
+        return matches;
+    }
+
+    private static int regexReplace(String text, String query, String replacement,
+                                    boolean caseSensitive, StringBuilder out) {
+        try {
+            Pattern pattern = Pattern.compile(query,
+                    caseSensitive ? 0 : Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+            Matcher m = pattern.matcher(text);
+            int count = 0;
+            StringBuffer buffer = new StringBuffer();
+            while (m.find()) {
+                m.appendReplacement(buffer, Matcher.quoteReplacement(replacement));
+                count++;
+            }
+            m.appendTail(buffer);
+            out.append(buffer);
+            return count;
+        } catch (PatternSyntaxException ignored) {
+            out.append(text);
+            return 0;
+        }
     }
 
     private static boolean isWordBoundary(String text, int index) {

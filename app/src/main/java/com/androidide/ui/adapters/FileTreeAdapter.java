@@ -28,18 +28,72 @@ public final class FileTreeAdapter extends RecyclerView.Adapter<FileTreeAdapter.
     private final List<Entry> entries = new ArrayList<>();
     private final OnFileClickListener listener;
     private final java.util.Set<String> collapsed = new java.util.HashSet<>();
+    private File root;
+    private String query = "";
 
     public FileTreeAdapter(OnFileClickListener listener) {
         this.listener = listener;
     }
 
     public void setRoot(File root) {
+        this.root = root;
+        this.collapsed.clear();
+        rebuild();
+    }
+
+    /** Filters visible files by name (case-insensitive); clears with an empty query. */
+    public void filter(String query) {
+        this.query = query == null ? "" : query.trim().toLowerCase(java.util.Locale.US);
+        rebuild();
+    }
+
+    private void rebuild() {
         entries.clear();
-        collapsed.clear();
         if (root != null) {
-            build(root, 0);
+            if (query.isEmpty()) {
+                build(root, 0);
+            } else {
+                buildFiltered(root, 0, new ArrayList<>());
+            }
         }
         notifyDataSetChanged();
+    }
+
+    private void buildFiltered(File dir, int depth, List<String> ancestors) {
+        File[] children = dir.listFiles();
+        if (children == null) {
+            return;
+        }
+        Arrays.sort(children, (a, b) -> {
+            if (a.isDirectory() != b.isDirectory()) {
+                return a.isDirectory() ? -1 : 1;
+            }
+            return a.getName().compareToIgnoreCase(b.getName());
+        });
+        for (File child : children) {
+            String name = child.getName();
+            if (name.equals(".git") || name.equals(".gradle") || name.equals("build")
+                    || name.startsWith(".")) {
+                continue;
+            }
+            if (child.isDirectory()) {
+                ancestors.add(name.toLowerCase(java.util.Locale.US));
+                buildFiltered(child, depth + 1, ancestors);
+                ancestors.remove(ancestors.size() - 1);
+            } else if (name.toLowerCase(java.util.Locale.US).contains(query)
+                    || containsAny(ancestors, query)) {
+                entries.add(new Entry(child, depth, false));
+            }
+        }
+    }
+
+    private static boolean containsAny(List<String> values, String query) {
+        for (String value : values) {
+            if (value.contains(query)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void toggle(File dir) {
@@ -49,11 +103,7 @@ public final class FileTreeAdapter extends RecyclerView.Adapter<FileTreeAdapter.
         } else {
             collapsed.add(path);
         }
-        setRoot(rootOf());
-    }
-
-    private File rootOf() {
-        return entries.isEmpty() ? null : entries.get(0).file;
+        rebuild();
     }
 
     private void build(File dir, int depth) {

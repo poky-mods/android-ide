@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -8,7 +9,8 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_alt">
+        android:background="@color/surface_alt"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -17,50 +19,43 @@
 
             <TextView
                 android:id="@+id/tab_build"
+                style="@style/Widget.Ide.Tab"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:paddingHorizontal="16dp"
+                android:drawablePadding="@dimen/ide_space_8"
                 android:text="@string/tab_build"
-                android:textSize="13sp"
-                android:textColor="@color/text_primary" />
+                app:drawableStartCompat="@drawable/ic_run"
+                app:drawableTint="@color/icon_tint" />
 
             <TextView
                 android:id="@+id/tab_diagnostics"
+                style="@style/Widget.Ide.Tab"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:paddingHorizontal="16dp"
+                android:drawablePadding="@dimen/ide_space_8"
                 android:text="@string/tab_diagnostics"
-                android:textSize="13sp"
-                android:textColor="@color/text_primary" />
+                app:drawableStartCompat="@drawable/ic_compilation_error"
+                app:drawableTint="@color/icon_tint" />
 
             <TextView
                 android:id="@+id/tab_app_log"
+                style="@style/Widget.Ide.Tab"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:paddingHorizontal="16dp"
+                android:drawablePadding="@dimen/ide_space_8"
                 android:text="@string/tab_app_log"
-                android:textSize="13sp"
-                android:textColor="@color/text_primary" />
+                app:drawableStartCompat="@drawable/ic_logs_disconnect"
+                app:drawableTint="@color/icon_tint" />
 
             <TextView
                 android:id="@+id/tab_terminal"
+                style="@style/Widget.Ide.Tab"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:paddingHorizontal="16dp"
+                android:drawablePadding="@dimen/ide_space_8"
                 android:text="@string/tab_terminal"
-                android:textSize="13sp"
-                android:textColor="@color/text_primary" />
+                app:drawableStartCompat="@drawable/ic_terminal"
+                app:drawableTint="@color/icon_tint" />
         </LinearLayout>
     </HorizontalScrollView>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/divider" />
+    <View style="@style/Widget.Ide.Divider" />
 
     <FrameLayout
         android:layout_width="match_parent"

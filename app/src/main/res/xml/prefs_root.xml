@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Central Settings hub. Every settings entry point in the app opens PreferencesActivity,
+     which displays this screen and navigates to the categorized sub-screens below. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/prefs_category_hub">
+        <PreferenceScreen
+            app:key="prefs_screen_general"
+            app:title="@string/prefs_category_general"
+            app:summary="@string/prefs_general_summary"
+            app:icon="@drawable/ic_ui_mode"
+            app:fragment="com.androidide.ui.activities.PreferencesActivity$GeneralPrefsFragment" />
+
+        <PreferenceScreen
+            app:key="prefs_screen_editor"
+            app:title="@string/prefs_category_editor"
+            app:summary="@string/prefs_editor_summary"
+            app:icon="@drawable/ic_code"
+            app:fragment="com.androidide.ui.activities.PreferencesActivity$EditorPrefsFragment" />
+
+        <PreferenceScreen
+            app:key="prefs_screen_java_xml"
+            app:title="@string/prefs_category_languages"
+            app:summary="@string/prefs_languages_summary"
+            app:icon="@drawable/ic_format_code"
+            app:fragment="com.androidide.ui.activities.PreferencesActivity$JavaXmlPrefsFragment" />
+
+        <PreferenceScreen
+            app:key="prefs_screen_sdk"
+            app:title="@string/prefs_category_sdk"
+            app:summary="@string/prefs_sdk_summary"
+            app:icon="@drawable/ic_android"
+            app:fragment="com.androidide.ui.activities.PreferencesActivity$SdkPrefsFragment" />
+
+        <PreferenceScreen
+            app:key="prefs_screen_about"
+            app:title="@string/prefs_category_about"
+            app:summary="@string/prefs_about_summary"
+            app:icon="@drawable/ic_info"
+            app:fragment="com.androidide.ui.activities.PreferencesActivity$AboutPrefsFragment" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/prefs_category_shortcuts">
+        <Preference
+            app:key="prefs_shortcut_sdk_manager"
+            app:title="@string/menu_sdk_manager"
+            app:summary="@string/prefs_sdk_manager_summary"
+            app:icon="@drawable/ic_gradle" />
+
+        <Preference
+            app:key="prefs_shortcut_docs"
+            app:title="@string/btn_docs"
+            app:summary="@string/prefs_docs_summary"
+            app:icon="@drawable/ic_docs" />
+    </PreferenceCategory>
+</PreferenceScreen>

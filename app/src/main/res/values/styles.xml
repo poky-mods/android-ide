@@ -82,7 +82,7 @@
         <item name="android:gravity">center</item>
         <item name="android:paddingHorizontal">@dimen/ide_space_16</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">@color/tab_text_color</item>
         <item name="android:background">?attr/selectableItemBackground</item>
     </style>
 
@@ -90,5 +90,38 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
         <item name="android:background">@color/divider</item>
+    </style>
+
+    <style name="Widget.Ide.EditorTabLayout" parent="Widget.MaterialComponents.TabLayout">
+        <item name="tabIndicatorColor">@color/color_accent</item>
+        <item name="tabIndicatorHeight">3dp</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabGravity">start</item>
+        <item name="tabMode">scrollable</item>
+        <item name="tabTextColor">@color/text_secondary</item>
+        <item name="tabSelectedTextColor">@color/text_primary</item>
+        <item name="tabMaxWidth">0px</item>
+        <item name="background">@color/surface_alt</item>
+    </style>
+
+    <style name="Widget.Ide.BottomSheet" parent="Widget.MaterialComponents.BottomSheet">
+        <item name="background">@color/surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Ide.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.Ide.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">16dp</item>
+        <item name="cornerSizeTopRight">16dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Widget.Ide.IconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:tint">@color/text_secondary</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:minWidth">40dp</item>
+        <item name="android:minHeight">40dp</item>
     </style>
 </resources>

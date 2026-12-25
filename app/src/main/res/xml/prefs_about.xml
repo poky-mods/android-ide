@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/prefs_category_about">
+        <Preference
+            app:key="prefs_about_docs"
+            app:title="@string/btn_docs"
+            app:summary="@string/prefs_docs_summary"
+            app:icon="@drawable/ic_docs" />
+
+        <Preference
+            app:key="prefs_about_source"
+            app:title="@string/prefs_source_title"
+            app:summary="@string/prefs_source_summary"
+            app:icon="@drawable/ic_github" />
+
+        <Preference
+            app:key="prefs_about_donate"
+            app:title="@string/btn_donate"
+            app:summary="@string/prefs_donate_summary"
+            app:icon="@drawable/ic_heart" />
+
+        <Preference
+            app:key="prefs_about_version"
+            app:title="@string/prefs_version_title"
+            app:icon="@drawable/ic_info"
+            app:selectable="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

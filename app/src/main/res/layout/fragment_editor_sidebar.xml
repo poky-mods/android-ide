@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_container">
+
+    <LinearLayout
+        android:id="@+id/sidebar_search_row"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/ide_space_8">
+
+        <EditText
+            android:id="@+id/sidebar_filter"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:background="@color/surface"
+            android:hint="@string/msg_filter_files"
+            android:inputType="text"
+            android:paddingHorizontal="@dimen/ide_space_8"
+            android:textSize="13sp" />
+
+        <ImageButton
+            android:id="@+id/sidebar_filter_clear"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cancel"
+            android:src="@drawable/ic_close"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <fragment
+            android:id="@+id/explorer_fragment"
+            android:name="com.androidide.ui.fragments.ProjectExplorerFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:tag="explorer" />
+
+        <LinearLayout
+            android:id="@+id/variants_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/variants_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/variants_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/ide_space_16"
+                android:text="@string/msg_no_variants"
+                android:textAppearance="@style/TextAppearance.Ide.BodyMedium"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/terminal_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@color/surface"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/terminal_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/surface_alt"
+                android:paddingHorizontal="@dimen/ide_space_12"
+                android:paddingVertical="@dimen/ide_space_8"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <ScrollView
+                android:id="@+id/terminal_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true">
+
+                <TextView
+                    android:id="@+id/terminal_output"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:padding="@dimen/ide_space_8"
+                    android:textColor="@color/text_primary"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp" />
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/ide_space_8">
+
+                <EditText
+                    android:id="@+id/terminal_input"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:hint="@string/msg_terminal_hint"
+                    android:imeOptions="actionSend"
+                    android:inputType="text"
+                    android:paddingHorizontal="@dimen/ide_space_8"
+                    android:textSize="13sp" />
+
+                <ImageButton
+                    android:id="@+id/terminal_send"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/msg_terminal_hint"
+                    android:src="@drawable/ic_run" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

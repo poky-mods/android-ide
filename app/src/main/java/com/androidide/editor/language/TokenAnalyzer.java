@@ -5,6 +5,8 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.androidide.core.IdePreferences;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,6 +80,9 @@ public abstract class TokenAnalyzer implements AnalyzeManager {
         lineOffsets[lineCount] = source.length();
 
         analyze(source.toString(), lineOffsets, modifier, diagnostics);
+        if (!diagnosticsEnabled()) {
+            diagnostics.reset();
+        }
         styles.finishBuilding();
         receiver.setStyles(this, styles);
         receiver.setDiagnostics(this, diagnostics);
@@ -86,6 +91,16 @@ public abstract class TokenAnalyzer implements AnalyzeManager {
     protected abstract void analyze(@NonNull String source, @NonNull int[] lineOffsets,
                                     @NonNull Spans.Modifier modifier,
                                     @NonNull DiagnosticsContainer diagnostics);
+
+    private boolean diagnosticsEnabled() {
+        if (!IdePreferences.isInitialized()) {
+            return true; // JVM unit tests run without SharedPreferences.
+        }
+        if (!IdePreferences.isDiagnosticsEnabled()) {
+            return false;
+        }
+        return !(this instanceof JavaAnalyzeManager) || IdePreferences.isJavaDiagnosticsEnabled();
+    }
 
     protected static void addSpan(Spans.Modifier modifier, int line, int column, long style) {
         List<Span> spans = new ArrayList<>(2);

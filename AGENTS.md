@@ -13,6 +13,9 @@
 - `CrashActivity` deliberately uses the XML layout `app/src/main/res/layout/activity_crash.xml` (viewBinding `ActivityCrashBinding`) and no custom views: it is the screen that must still render when the crashed screen's UI fails. Keep it XML.
 - The crash layout is a plain `LinearLayout` with `MaterialToolbar` and AppCompat `Button`s styled with `?android:attr/borderlessButtonStyle`.
 
+## Dialogs
+- All `AlertDialog.Builder` instantiations have been replaced with `MaterialAlertDialogBuilder` for Material Design dialogs in `MainActivity.kt`, `EditorActivity.java`, `SdkManagerActivity.java`, and `TextSizePreference.java`.
+
 ## Architecture
 - `com.androidide.core`: `IdeApplication`, `Environment`, `IdePreferences`, `SdkManager`, `ProjectInfo`, `UiTheme`.
 - `com.androidide.project`: `GradleConfigParser`, `ProjectScanner`, `ProjectWorkspace`, `ProjectTemplateGenerator` (JVM fallback), `TemplateProjectCreator` (XML/template-engine bridge).

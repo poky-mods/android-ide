@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/prefs_category_interface">
+        <ListPreference
+            app:key="theme"
+            app:title="@string/prefs_theme"
+            app:summary="@string/prefs_theme_summary"
+            app:icon="@drawable/ic_ui_mode"
+            app:entries="@array/theme_labels"
+            app:entryValues="@array/theme_values"
+            app:defaultValue="system"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/prefs_category_project">
+        <SwitchPreferenceCompat
+            app:key="open_last_project"
+            app:title="@string/prefs_open_last_project"
+            app:summary="@string/prefs_open_last_project_summary"
+            app:icon="@drawable/ic_open_project"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="confirm_project_open"
+            app:title="@string/prefs_confirm_project_open"
+            app:summary="@string/prefs_confirm_project_open_summary"
+            app:icon="@drawable/ic_folder"
+            app:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            app:key="use_system_shell"
+            app:title="@string/prefs_use_system_shell"
+            app:summary="@string/prefs_use_system_shell_summary"
+            app:icon="@drawable/ic_bash_commands"
+            app:defaultValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

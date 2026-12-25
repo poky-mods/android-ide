@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface">
+
+    <View
+        android:id="@+id/border"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/divider" />
+
+    <LinearLayout
+        android:id="@+id/bottom_sheet_header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/editor_sheet_collapsed_height"
+        android:layout_below="@id/border"
+        android:background="@color/surface"
+        android:clickable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/bottom_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/ide_space_16"
+            android:text="@string/msg_swipe_up"
+            android:textAppearance="@style/TextAppearance.Ide.BodyMedium"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/bottom_swipe_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/msg_swipe_up"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <fragment
+        android:id="@+id/bottom_sheet_fragment"
+        android:name="com.androidide.ui.fragments.BottomSheetFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/bottom_sheet_header"
+        android:tag="bottom_sheet" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/share_output_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/clear_fab"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="@dimen/ide_space_16"
+        android:contentDescription="@string/title_share_output"
+        android:src="@drawable/ic_share"
+        app:backgroundTint="@color/color_accent"
+        app:tint="@color/on_color_accent" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/clear_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="@dimen/ide_space_16"
+        android:contentDescription="@string/title_clear_output"
+        android:src="@drawable/ic_sweep_delete"
+        app:backgroundTint="@color/color_accent"
+        app:tint="@color/on_color_accent" />
+</RelativeLayout>
