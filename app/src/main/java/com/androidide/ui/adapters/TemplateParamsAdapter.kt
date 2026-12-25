@@ -12,9 +12,11 @@ import com.itsaky.androidide.templates.Parameter
 
 /** XML form adapter that renders a template's parameters into editable views. */
 class TemplateParamsAdapter(
-    private val parameters: List<Parameter<*>>,
+    parameters: Collection<Parameter<*>>,
     private val values: MutableMap<Int, Any>
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+    private val parameters: List<Parameter<*>> = parameters.toList()
 
     var enabled: Boolean = true
         set(value) {
