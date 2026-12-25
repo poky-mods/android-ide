@@ -151,7 +151,7 @@ public final class ProjectTemplateGenerator {
                                                     int minSdk, int targetSdk) {
         for (com.itsaky.androidide.templates.Template<?> template :
                 TemplateProjectCreator.templates()) {
-            if (template.templateName != com.androidide.R.string.template_empty) {
+            if (template.getTemplateName() != com.androidide.R.string.template_empty) {
                 continue;
             }
             java.util.Map<Integer, Object> values = new java.util.HashMap<>();

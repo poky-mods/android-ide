@@ -69,5 +69,5 @@ object ToolsManager {
 }
 
 /** Mirrors AndroidIDE's byte->int map factory used by LocaleDataTables. */
-fun intByteMapOf(vararg pairs: Pair<Int, Int>): Map<Byte, Int> =
-    pairs.associate { (k, v) -> k.toByte() to v }
+fun intByteMapOf(vararg pairs: Pair<Int, Int>): Map<Int, Byte> =
+    pairs.associate { (k, v) -> k to v.toByte() }

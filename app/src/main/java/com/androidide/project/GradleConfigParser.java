@@ -69,9 +69,9 @@ public final class GradleConfigParser {
             File moduleManifest = new File(appBuild.getParentFile(), "src/main/AndroidManifest.xml");
             if (moduleManifest.isFile()) {
                 info.manifestPath = relativize(rootDir, moduleManifest);
-                info.sourceDir = joinPath(new File(appBuild.getParentFile()).getName(), "src/main/java");
-                info.resDir = joinPath(new File(appBuild.getParentFile()).getName(), "src/main/res");
-                info.assetsDir = joinPath(new File(appBuild.getParentFile()).getName(), "src/main/assets");
+                info.sourceDir = joinPath(appBuild.getParentFile().getName(), "src/main/java");
+                info.resDir = joinPath(appBuild.getParentFile().getName(), "src/main/res");
+                info.assetsDir = joinPath(appBuild.getParentFile().getName(), "src/main/assets");
             }
         }
 
