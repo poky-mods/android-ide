@@ -86,7 +86,7 @@
         <item name="android:background">?attr/selectableItemBackground</item>
     </style>
 
-    <style name="Widget.Ide.Divider">
+    <style name="Widget.Ide.Divider" parent="android:Widget">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
         <item name="android:background">@color/divider</item>
