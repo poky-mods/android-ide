@@ -6,9 +6,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Process
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.androidide.R
 import com.androidide.databinding.ActivityCrashBinding
+import com.androidide.ui.activities.BaseIdeActivity
 import com.androidide.ui.activities.MainActivity
 import kotlin.system.exitProcess
 
@@ -19,7 +19,7 @@ import kotlin.system.exitProcess
  * The UI is a plain XML layout ([R.layout.activity_crash]) on purpose: this activity is the last
  * resort for Compose composition errors, so it must not touch Compose or the crashed screen's state.
  */
-class CrashActivity : AppCompatActivity() {
+class CrashActivity : BaseIdeActivity() {
 
     private lateinit var binding: ActivityCrashBinding
 

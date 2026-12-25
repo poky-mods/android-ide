@@ -50,12 +50,17 @@ class MainActivity : ComponentActivity() {
         const val SCREEN_MAIN = 0
         const val SCREEN_TEMPLATE_LIST = 1
         const val SCREEN_TEMPLATE_DETAILS = 2
+
+        private const val STATE_SCREEN = "main_screen"
+        private const val STATE_TEMPLATE_ID = "main_selected_template"
+        private const val STATE_CREATING = "main_creating_project"
+        private const val STATE_LAST_PROJECT_PROMPTED = "main_last_project_prompted"
     }
 
     private var screen by mutableIntStateOf(SCREEN_MAIN)
-    private var previousScreen = -1
     private var selectedTemplate by mutableStateOf<Template<*>?>(null)
     private var creatingProject by mutableStateOf(false)
+    private var lastProjectPrompted = false
     private lateinit var openFolderLauncher: ActivityResultLauncher<Uri?>
 
     private val backCallback = object : OnBackPressedCallback(false) {
@@ -74,6 +79,17 @@ class MainActivity : ComponentActivity() {
         openFolderLauncher = registerForActivityResult(
             ActivityResultContracts.OpenDocumentTree()
         ) { uri -> uri?.let { fromTreeUri(it)?.let(::openProject) } }
+
+        if (savedInstanceState != null) {
+            screen = savedInstanceState.getInt(STATE_SCREEN, SCREEN_MAIN)
+            creatingProject = savedInstanceState.getBoolean(STATE_CREATING, false)
+            lastProjectPrompted = savedInstanceState.getBoolean(STATE_LAST_PROJECT_PROMPTED, false)
+            val templateId = savedInstanceState.getString(STATE_TEMPLATE_ID)
+            if (templateId != null) {
+                selectedTemplate = cachedTemplates().firstOrNull { it.templateId == templateId }
+            }
+        }
+        backCallback.isEnabled = screen != SCREEN_MAIN
 
         setContent {
             AndroidIdeTheme {
@@ -99,8 +115,7 @@ class MainActivity : ComponentActivity() {
                     when (current) {
                         SCREEN_MAIN -> MainHomeScreen(referenceMainActions(), ::onMainAction)
                         SCREEN_TEMPLATE_LIST -> TemplateListScreen(
-                            templates = runCatching { TemplateProjectCreator.templates() }
-                                .getOrDefault(emptyList()),
+                            templates = cachedTemplates(),
                             onSelect = { template ->
                                 selectedTemplate = template
                                 navigateTo(SCREEN_TEMPLATE_DETAILS)
@@ -120,11 +135,23 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        openLastProject()
+        if (savedInstanceState == null) {
+            openLastProject()
+        }
+    }
+
+    private fun cachedTemplates(): List<Template<*>> =
+        runCatching { TemplateProjectCreator.templates() }.getOrDefault(emptyList())
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_SCREEN, screen)
+        outState.putString(STATE_TEMPLATE_ID, selectedTemplate?.templateId)
+        outState.putBoolean(STATE_CREATING, creatingProject)
+        outState.putBoolean(STATE_LAST_PROJECT_PROMPTED, lastProjectPrompted)
     }
 
     private fun navigateTo(next: Int) {
-        previousScreen = screen
         screen = next
         backCallback.isEnabled = next != SCREEN_MAIN
     }
@@ -164,10 +191,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openLastProject() {
+        if (lastProjectPrompted) return
         val recent = IdePreferences.getRecentProjects()
         if (recent.isEmpty()) return
         val dir = File(recent[0])
         if (dir.isDirectory()) {
+            lastProjectPrompted = true
             AlertDialog.Builder(this)
                 .setTitle(R.string.title_confirm_open_project)
                 .setMessage(getString(R.string.msg_confirm_open_project, dir.absolutePath))

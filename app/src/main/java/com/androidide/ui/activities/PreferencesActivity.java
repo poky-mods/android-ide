@@ -3,7 +3,6 @@ package com.androidide.ui.activities;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.ListPreference;
@@ -15,7 +14,7 @@ import com.androidide.core.IdeApplication;
 import com.androidide.core.IdePreferences;
 
 /** Application preferences using AndroidX Preference. */
-public final class PreferencesActivity extends AppCompatActivity {
+public final class PreferencesActivity extends BaseIdeActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -41,7 +40,6 @@ public final class PreferencesActivity extends AppCompatActivity {
                 theme.setOnPreferenceChangeListener((pref, value) -> {
                     IdePreferences.setTheme(value.toString());
                     IdeApplication.applyTheme();
-                    requireActivity().recreate();
                     return true;
                 });
             }

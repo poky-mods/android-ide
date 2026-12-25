@@ -8,32 +8,10 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
@@ -41,6 +19,7 @@ import com.androidide.R
 import com.androidide.core.IdePreferences
 import com.androidide.core.SdkManager
 import com.androidide.ui.compose.AndroidIdeTheme
+import com.androidide.ui.compose.OnboardingScreen
 import com.androidide.util.TaskRunner
 import com.itsaky.androidide.app.BaseApplication
 
@@ -52,103 +31,54 @@ class OnboardingActivity : ComponentActivity() {
     private var setupSucceeded by mutableStateOf(false)
     private var setupStatus by mutableStateOf("")
     private var setupPercent by mutableIntStateOf(0)
+    private var retryLabel by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         BaseApplication.setInstance(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        setupStatus = getString(
-            if (SdkManager.isPlatformInstalled(IdePreferences.DEFAULT_SDK))
-                R.string.setup_complete else R.string.setup_ready
-        )
+        if (savedInstanceState == null) {
+            setupStatus = getString(
+                if (SdkManager.isPlatformInstalled(IdePreferences.DEFAULT_SDK))
+                    R.string.setup_complete else R.string.setup_ready
+            )
+        } else {
+            page = savedInstanceState.getInt(STATE_PAGE, 0)
+            setupRunning = savedInstanceState.getBoolean(STATE_RUNNING, false)
+            setupSucceeded = savedInstanceState.getBoolean(STATE_SUCCEEDED, false)
+            retryLabel = savedInstanceState.getBoolean(STATE_RETRY, false)
+            setupPercent = savedInstanceState.getInt(STATE_PERCENT, 0)
+            setupStatus = savedInstanceState.getString(STATE_STATUS, setupStatus)
+            if (setupRunning) {
+                // The background task died with the old activity instance; let the user retry.
+                setupRunning = false
+                retryLabel = true
+                setupStatus = getString(R.string.setup_ready)
+            }
+        }
         setContent {
             AndroidIdeTheme {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Spacer(Modifier.height(64.dp))
-                    Image(
-                        painter = painterResource(R.drawable.ic_launcher_main),
-                        contentDescription = null,
-                        modifier = Modifier.size(72.dp)
-                    )
-                    Spacer(Modifier.height(32.dp))
-                    AnimatedContent(targetState = page, label = "onboarding") { current ->
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = stringResource(titleFor(current)),
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center
-                            )
-                            Spacer(Modifier.height(16.dp))
-                            Text(
-                                text = stringResource(bodyFor(current)),
-                                style = MaterialTheme.typography.bodyMedium,
-                                textAlign = TextAlign.Center
-                            )
-                            if (current == 2) {
-                                Spacer(Modifier.height(24.dp))
-                                if (setupRunning) {
-                                    if (setupPercent > 0) {
-                                        androidx.compose.material3.LinearProgressIndicator(
-                                            progress = { setupPercent / 100f },
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-                                    } else {
-                                        CircularProgressIndicator()
-                                    }
-                                }
-                                Spacer(Modifier.height(8.dp))
-                                Text(setupStatus, style = MaterialTheme.typography.bodySmall)
-                            }
-                        }
-                    }
-                    Spacer(Modifier.weight(1f))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (i in 0 until 4) {
-                            Text(
-                                text = if (i == page) "●" else "○",
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(24.dp))
-                    Button(
-                        onClick = { onNext() },
-                        enabled = !setupRunning,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            stringResource(
-                                when {
-                                    page == 1 -> R.string.action_continue
-                                    page == 2 && setupStatus.startsWith(getString(R.string.setup_failed).substringBefore(":"))
-                                        && !setupSucceeded -> R.string.action_retry
-                                    page == 3 -> R.string.action_finish
-                                    else -> R.string.action_continue
-                                }
-                            )
-                        )
-                    }
-                }
+                OnboardingScreen(
+                    page = page,
+                    setupRunning = setupRunning,
+                    setupSucceeded = setupSucceeded,
+                    setupStatus = setupStatus,
+                    setupPercent = setupPercent,
+                    retryLabel = retryLabel,
+                    onNext = ::onNext
+                )
             }
         }
     }
 
-    private fun titleFor(page: Int) = when (page) {
-        0 -> R.string.onboarding_welcome_title
-        1 -> R.string.onboarding_permissions_title
-        2 -> R.string.onboarding_setup_title
-        else -> R.string.onboarding_finish_title
-    }
-
-    private fun bodyFor(page: Int) = when (page) {
-        0 -> R.string.onboarding_welcome_body
-        1 -> R.string.onboarding_permissions_body
-        2 -> R.string.onboarding_setup_body
-        else -> R.string.onboarding_finish_body
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_PAGE, page)
+        outState.putBoolean(STATE_RUNNING, setupRunning)
+        outState.putBoolean(STATE_SUCCEEDED, setupSucceeded)
+        outState.putBoolean(STATE_RETRY, retryLabel)
+        outState.putInt(STATE_PERCENT, setupPercent)
+        outState.putString(STATE_STATUS, setupStatus)
     }
 
     private fun onNext() {
@@ -184,6 +114,7 @@ class OnboardingActivity : ComponentActivity() {
 
     private fun startSetup() {
         setupRunning = true
+        retryLabel = false
         setupStatus = getString(R.string.setup_downloading_sdk)
         TaskRunner.run({
             SdkManager.ensurePlatform(IdePreferences.DEFAULT_SDK) { message, percent ->
@@ -203,6 +134,7 @@ class OnboardingActivity : ComponentActivity() {
 
             override fun onError(error: Throwable) {
                 setupRunning = false
+                retryLabel = true
                 setupStatus = getString(R.string.setup_failed,
                     error.message ?: error.toString())
                 Toast.makeText(this@OnboardingActivity, setupStatus, Toast.LENGTH_LONG).show()
@@ -213,5 +145,14 @@ class OnboardingActivity : ComponentActivity() {
     private fun openMain() {
         startActivity(Intent(this, MainActivity::class.java))
         finish()
+    }
+
+    private companion object {
+        const val STATE_PAGE = "onboarding_page"
+        const val STATE_RUNNING = "onboarding_running"
+        const val STATE_SUCCEEDED = "onboarding_succeeded"
+        const val STATE_RETRY = "onboarding_retry"
+        const val STATE_PERCENT = "onboarding_percent"
+        const val STATE_STATUS = "onboarding_status"
     }
 }

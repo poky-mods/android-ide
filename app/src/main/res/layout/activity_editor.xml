@@ -21,7 +21,8 @@
             android:id="@+id/editor_tabs"
             android:layout_width="match_parent"
             android:layout_height="44dp"
-            android:background="@color/surface_alt" />
+            android:background="@color/surface_alt"
+            android:paddingHorizontal="4dp" />
 
         <LinearLayout
             android:id="@+id/search_bar"
@@ -29,6 +30,8 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:background="@color/surface"
+            android:divider="@color/divider"
+            android:showDividers="middle"
             android:padding="8dp"
             android:visibility="gone">
 
@@ -50,22 +53,36 @@
 
             <Button
                 android:id="@+id/search_next"
+                style="?android:attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Find" />
+                android:text="Find"
+                android:textColor="@color/color_accent" />
 
             <Button
                 android:id="@+id/replace_one"
+                style="?android:attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Replace" />
+                android:text="Replace"
+                android:textColor="@color/color_accent" />
 
             <Button
                 android:id="@+id/search_close"
+                style="?android:attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="×" />
+                android:minWidth="0dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="×"
+                android:textColor="@color/text_secondary" />
         </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
 
         <com.androidide.editor.IdeCodeEditor
             android:id="@+id/code_editor"
@@ -73,12 +90,18 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+
         <TextView
             android:id="@+id/editor_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/surface"
-            android:padding="6dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
             android:textSize="12sp"
             android:textColor="@color/text_secondary" />
 
@@ -86,7 +109,7 @@
             android:id="@+id/bottom_sheet_fragment"
             android:name="com.androidide.ui.fragments.BottomSheetFragment"
             android:layout_width="match_parent"
-            android:layout_height="220dp"
+            android:layout_height="200dp"
             android:tag="bottom_sheet" />
     </LinearLayout>
 
@@ -105,6 +128,11 @@
             android:text="@string/explorer_title"
             android:textStyle="bold"
             android:textColor="@color/text_primary" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
 
         <fragment
             android:id="@+id/explorer_fragment"

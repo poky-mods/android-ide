@@ -47,7 +47,7 @@ public final class IdeCodeEditor extends CodeEditor {
 
     private void configure() {
         SchemeAndroidIDE scheme = new SchemeAndroidIDE(getContext(),
-                !IdePreferences.THEME_LIGHT.equals(IdePreferences.getTheme()));
+                com.androidide.core.UiTheme.isDark(getContext()));
         setColorScheme(scheme);
         setTypefaceText(Typeface.createFromAsset(getContext().getAssets(), "fonts/jetbrains-mono.ttf"));
         setTextSize(IdePreferences.getFontSize());
@@ -87,7 +87,7 @@ public final class IdeCodeEditor extends CodeEditor {
         setTabWidth(IdePreferences.getTabSize());
         setLineNumberEnabled(IdePreferences.isLineNumbersEnabled());
         setWordwrap(IdePreferences.isWordWrapEnabled());
-        boolean dark = !IdePreferences.THEME_LIGHT.equals(IdePreferences.getTheme());
+        boolean dark = com.androidide.core.UiTheme.isDark(getContext());
         if (!(getColorScheme() instanceof SchemeAndroidIDE)
                 || ((SchemeAndroidIDE) getColorScheme()).isDark() != dark) {
             setColorScheme(new SchemeAndroidIDE(getContext(), dark));

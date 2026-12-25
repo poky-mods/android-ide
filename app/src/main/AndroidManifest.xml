@@ -24,6 +24,7 @@
         <activity
             android:name="com.androidide.ui.activities.OnboardingActivity"
             android:exported="true"
+            android:configChanges="uiMode"
             android:theme="@style/Theme.AndroidIDE">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -33,17 +34,25 @@
 
         <activity
             android:name="com.androidide.ui.activities.MainActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:configChanges="uiMode"
+            android:theme="@style/Theme.AndroidIDE" />
         <activity
             android:name="com.androidide.ui.activities.EditorActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:configChanges="uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.AndroidIDE" />
         <activity
             android:name="com.androidide.ui.activities.SdkManagerActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:configChanges="uiMode"
+            android:theme="@style/Theme.AndroidIDE" />
         <activity
             android:name="com.androidide.ui.activities.PreferencesActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:configChanges="uiMode"
+            android:theme="@style/Theme.AndroidIDE" />
 
         <!-- Crash screen: launched by CrashHandler from the dying process, then restarted by the
              system in a fresh process. XML layout only, so Compose errors can still be reported. -->
@@ -51,6 +60,7 @@
             android:name="com.androidide.crash.CrashActivity"
             android:exported="false"
             android:label="@string/crash_title"
+            android:configChanges="uiMode"
             android:theme="@style/Theme.AndroidIDE" />
 
         <provider

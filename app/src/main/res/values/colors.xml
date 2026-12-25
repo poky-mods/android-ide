@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primaryColor">#121212</color>
-    <color name="primaryIconColor">#ffffff</color>
-    <color name="rippleHighlightColor">#85121212</color>
+    <!-- Light theme (default). Dark overrides live in values-night/colors.xml. -->
+    <color name="primaryColor">#FAFBFC</color>
+    <color name="primaryIconColor">#1C2430</color>
+    <color name="rippleHighlightColor">#1A1565C0</color>
     <color name="splash_icon_tint">@color/primaryIconColor</color>
-    <color name="color_primary">#121212</color>
+    <color name="color_primary">#1565C0</color>
     <color name="color_primary_dark">#0D47A1</color>
-    <color name="color_accent">#4EC9B0</color>
-    <color name="background">#1E1E1E</color>
-    <color name="surface">#252526</color>
-    <color name="surface_alt">#2D2D30</color>
-    <color name="text_primary">#D4D4D4</color>
-    <color name="text_secondary">#9E9E9E</color>
-    <color name="divider">#333333</color>
-    <color name="tab_active">#1E1E1E</color>
-    <color name="tab_inactive">#2D2D30</color>
-    <color name="diagnostic_error">#F14C4C</color>
-    <color name="diagnostic_warning">#CCA700</color>
-    <color name="diagnostic_success">#4EC9B0</color>
+    <color name="color_accent">#00796B</color>
+    <color name="background">#FAFBFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F0F3F7</color>
+    <color name="text_primary">#1C2430</color>
+    <color name="text_secondary">#4E5B6B</color>
+    <color name="divider">#D8E0E8</color>
+    <color name="tab_active">#FFFFFF</color>
+    <color name="tab_inactive">#F0F3F7</color>
+    <color name="diagnostic_error">#C62828</color>
+    <color name="diagnostic_warning">#A66A00</color>
+    <color name="diagnostic_success">#00796B</color>
 </resources>

@@ -13,7 +13,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -44,7 +43,7 @@ import java.util.Collections;
 import java.util.List;
 
 /** Main IDE editor screen: drawer, file tabs, Sora editor, find/replace, bottom panel. */
-public final class EditorActivity extends AppCompatActivity
+public final class EditorActivity extends BaseIdeActivity
         implements ProjectExplorerFragment.OnFileSelected {
 
     public static final String EXTRA_PROJECT_DIR = "project_dir";
@@ -148,7 +147,16 @@ public final class EditorActivity extends AppCompatActivity
 
         indexWorkspace();
         updateStatus();
-        openInitialFiles();
+        if (savedInstanceState == null) {
+            openInitialFiles();
+        }
+    }
+
+    @Override
+    protected void onUiModeChanged(boolean dark) {
+        if (codeEditor != null) {
+            codeEditor.applyPreferences();
+        }
     }
 
     private void indexWorkspace() {

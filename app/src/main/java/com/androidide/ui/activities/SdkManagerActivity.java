@@ -11,7 +11,6 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.androidide.R;
@@ -23,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** View, download, and remove Android platform android.jar files. */
-public final class SdkManagerActivity extends AppCompatActivity {
+public final class SdkManagerActivity extends BaseIdeActivity {
 
     private ListView platformList;
     private ProgressBar progressBar;

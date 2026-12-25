@@ -3,8 +3,6 @@ package com.androidide.core;
 import android.app.Application;
 import android.content.res.Configuration;
 
-import androidx.appcompat.app.AppCompatDelegate;
-
 import com.androidide.crash.CrashHandler;
 import com.androidide.project.ProjectWorkspace;
 
@@ -29,7 +27,7 @@ public final class IdeApplication extends Application {
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        applyTheme();
+        UiTheme.apply();
     }
 
     public static ProjectWorkspace getWorkspace() {
@@ -37,13 +35,6 @@ public final class IdeApplication extends Application {
     }
 
     public static void applyTheme() {
-        String theme = IdePreferences.getTheme();
-        if (IdePreferences.THEME_LIGHT.equals(theme)) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-        } else if (IdePreferences.THEME_DARK.equals(theme)) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-        }
+        UiTheme.apply();
     }
 }
