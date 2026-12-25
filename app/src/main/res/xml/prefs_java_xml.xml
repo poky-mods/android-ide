@@ -80,21 +80,21 @@
             app:summary="@string/idepref_maxLineWidth_summary"
             app:defaultValue="80"
             app:useSimpleSummaryProvider="true"
-            app:inputType="number" />
+            />
         <EditTextPreference
             app:key="xml_preserved_new_lines"
             app:title="@string/idepref_preservedNewLines_title"
             app:summary="@string/idepref_preservedNewLines_summary"
             app:defaultValue="2"
             app:useSimpleSummaryProvider="true"
-            app:inputType="number" />
+            />
         <EditTextPreference
             app:key="xml_split_attributes_indent_size"
             app:title="@string/idepref_splitAttrIndentSize_title"
             app:summary="@string/idepref_splitAttrIndentSize_summary"
             app:defaultValue="2"
             app:useSimpleSummaryProvider="true"
-            app:inputType="number" />
+            />
         <ListPreference
             app:key="xml_empty_elements_behavior"
             app:title="@string/idepref_emptyElements_title"

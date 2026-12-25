@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.net.Uri;
+import android.text.InputType;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -203,9 +204,9 @@ public final class PreferencesActivity extends BaseIdeActivity {
 
         @Override
         protected void onPreferencesCreated() {
-            bindPositiveInt("xml_max_line_width", 20, 400, 80);
-            bindPositiveInt("xml_preserved_new_lines", 0, 10, 2);
-            bindPositiveInt("xml_split_attributes_indent_size", 1, 16, 2);
+            bindPositiveInt(this, "xml_max_line_width", 20, 400, 80);
+            bindPositiveInt(this, "xml_preserved_new_lines", 0, 10, 2);
+            bindPositiveInt(this, "xml_split_attributes_indent_size", 1, 16, 2);
         }
     }
 
@@ -267,11 +268,14 @@ public final class PreferencesActivity extends BaseIdeActivity {
         }
     }
 
-    private void bindPositiveInt(String key, int min, int max, int fallback) {
-        EditTextPreference preference = findPreference(key);
+    private static void bindPositiveInt(PreferenceFragmentCompat fragment, String key,
+                                        int min, int max, int fallback) {
+        EditTextPreference preference = fragment.findPreference(key);
         if (preference == null) {
             return;
         }
+        preference.setOnBindEditTextListener(
+                editText -> editText.setInputType(InputType.TYPE_CLASS_NUMBER));
         preference.setOnPreferenceChangeListener((p, value) -> {
             try {
                 int parsed = Integer.parseInt(String.valueOf(value).trim());
