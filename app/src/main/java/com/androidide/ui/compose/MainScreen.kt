@@ -296,9 +296,10 @@ fun TemplateDetailsScreen(
             restore = { saved ->
                 mutableStateMapOf<Int, Any>().apply {
                     template.parameters.forEach { param ->
-                        val encoded = saved[param.name.toString()]
-                        val restored = when {
-                            encoded == null -> null
+                        val encoded: String? = saved[param.name.toString()]?.toString()
+                        val restored = if (encoded == null) {
+                            null
+                        } else when {
                             encoded.startsWith("enum:") -> {
                                 val name = encoded.removePrefix("enum:")
                                 @Suppress("UNCHECKED_CAST")
