@@ -59,7 +59,7 @@ jobs:
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew ${{ matrix.gradle_tasks }}
+        run: sh ./gradlew ${{ matrix.gradle_tasks }}
 
       - name: Upload ${{ matrix.variant }} APK
         uses: actions/upload-artifact@v4
