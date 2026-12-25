@@ -43,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -280,7 +281,42 @@ fun TemplateDetailsScreen(
     onPrevious: () -> Unit,
     onCreate: (Map<Int, Any>) -> Unit
 ) {
-    val values = remember(template) {
+    val valuesSaver = remember(template) {
+        mapSaver(
+            save = { map ->
+                map.entries.associate { (key, value) ->
+                    key.toString() to when (value) {
+                        is Enum<*> -> "enum:${value.name}"
+                        is Boolean -> "bool:$value"
+                        is String -> "str:$value"
+                        else -> "raw:$value"
+                    }
+                }
+            },
+            restore = { saved ->
+                mutableStateMapOf<Int, Any>().apply {
+                    template.parameters.forEach { param ->
+                        val encoded = saved[param.name.toString()]
+                        val restored = when {
+                            encoded == null -> null
+                            encoded.startsWith("enum:") -> {
+                                val name = encoded.removePrefix("enum:")
+                                @Suppress("UNCHECKED_CAST")
+                                (param as? EnumParameter<*>)?.value?.javaClass?.enumConstants
+                                    ?.firstOrNull { (it as Enum<*>).name == name }
+                            }
+                            encoded.startsWith("bool:") ->
+                                encoded.removePrefix("bool:").toBooleanStrictOrNull()
+                            encoded.startsWith("str:") -> encoded.removePrefix("str:")
+                            else -> encoded.removePrefix("raw:")
+                        }
+                        put(param.name, restored ?: param.value ?: "")
+                    }
+                }
+            }
+        )
+    }
+    val values = rememberSaveable(template.templateId, saver = valuesSaver) {
         mutableStateMapOf<Int, Any>().apply {
             template.parameters.forEach { param ->
                 param.value?.let { value -> put(param.name, value) }

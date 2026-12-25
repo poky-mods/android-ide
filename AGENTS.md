@@ -21,6 +21,10 @@
 - `com.androidide.editor`: `IdeCodeEditor` (Sora 0.23.4), Java/Xml languages, completion, diagnostics, `SchemeAndroidIDE`.
 - `com.androidide.ui`: Compose `MainActivity`, `OnboardingActivity`, `EditorActivity`, `SdkManagerActivity`, `PreferencesActivity`.
 
+## Themes
+- `Theme.AndroidIDE` exists in `values/themes.xml` and `values-night/themes.xml`; both must declare an explicit `parent`. A dotted style name with no parent gets the implicit parent `Theme`, failing resource linking with `resource style/Theme not found`. Shared attributes live in `Theme.AndroidIDE.Base` so both configs inherit them.
+- `UiTheme` is the single light/dark/system resolver; `values/colors.xml` is the light default and `values-night/colors.xml` the dark override. Every activity declares `android:configChanges="uiMode"` + `@style/Theme.AndroidIDE` to update in place without `recreate()`, XML activities extend `BaseIdeActivity`, and `AndroidIdeTheme` subscribes to `UiTheme` change notifications to recompose Compose in place. `UI_REBUILD_PLAN.md` tracks the widget/styling rebuild roadmap.
+
 ## Compose drawables
 - Compose `painterResource` only accepts `<vector>` XML or PNG/JPG/WEBP: never pass `<layer-list>`, `<shape>`, `<animated-vector>`, `<adaptive-icon>` (including `R.mipmap.ic_launcher` on API 26+), or `<selector>` drawables. `R.drawable.ic_launcher_main` was converted from a layer-list to a single vector for this reason.
 

@@ -6,6 +6,10 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import com.androidide.core.UiTheme
@@ -62,7 +66,15 @@ private val IdeTypography = Typography()
 @Composable
 fun AndroidIdeTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val darkTheme = UiTheme.isDark(context)
+    var themeRevision by remember { mutableIntStateOf(0) }
+    DisposableEffect(context) {
+        val listener = Runnable { themeRevision++ }
+        UiTheme.addThemeChangeListener(listener)
+        (context as? android.app.Activity)?.let(UiTheme::applySystemBars)
+        onDispose { UiTheme.removeThemeChangeListener(listener) }
+    }
+    // Reading themeRevision subscribes composition to in-place preference changes.
+    val darkTheme = UiTheme.isDark(context) && themeRevision >= 0
     DisposableEffect(darkTheme) {
         (context as? android.app.Activity)?.let(UiTheme::applySystemBars)
         onDispose { }
