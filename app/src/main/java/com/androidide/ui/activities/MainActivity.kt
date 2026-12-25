@@ -65,9 +65,9 @@ class MainActivity : BaseIdeActivity() {
         BaseApplication.setInstance(this)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        homeBinding = ScreenMainHomeBinding.bind(binding.root)
-        listBinding = ScreenTemplateListBinding.bind(binding.root)
-        detailsBinding = ScreenTemplateDetailsBinding.bind(binding.root)
+        homeBinding = ScreenMainHomeBinding.bind(binding.root.findViewById(R.id.screen_home))
+        listBinding = ScreenTemplateListBinding.bind(binding.root.findViewById(R.id.screen_template_list))
+        detailsBinding = ScreenTemplateDetailsBinding.bind(binding.root.findViewById(R.id.screen_template_details))
         setSupportActionBar(binding.mainToolbar)
         onBackPressedDispatcher.addCallback(this, backCallback)
 

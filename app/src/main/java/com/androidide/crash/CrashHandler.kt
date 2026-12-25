@@ -35,7 +35,7 @@ object CrashHandler {
     private const val MAX_REPORT_CHARS = 100_000
 
     /** How many recent logcat lines to embed in the report. */
-    private const val LOGCAT_LINES = 150
+    private const val LOGCAT_LINES = 100
 
     /** How long the UI thread may be frozen before the watchdog reports an ANR. */
     private const val ANR_TIMEOUT_MS = 5_000
