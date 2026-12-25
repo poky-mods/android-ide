@@ -68,7 +68,7 @@ public final class TextSizePreferenceDialogFragment extends PreferenceDialogFrag
         valueLabel = null;
     }
 
-    public static String getTag() {
+    public static String getDialogTag() {
         return TAG;
     }
 }

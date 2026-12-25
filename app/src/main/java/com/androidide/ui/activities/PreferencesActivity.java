@@ -150,7 +150,7 @@ public final class PreferencesActivity extends BaseIdeActivity {
         @Override
         public void onDisplayPreferenceDialog(@NonNull Preference preference) {
             if (preference instanceof TextSizePreference) {
-                String tag = TextSizePreferenceDialogFragment.getTag();
+                String tag = TextSizePreferenceDialogFragment.getDialogTag();
                 if (getParentFragmentManager().findFragmentByTag(tag) != null) {
                     return;
                 }
