@@ -91,6 +91,12 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    lint {
+        // Release-only vital lint resolves an extra detached dependency graph from Maven Central,
+        // which intermittently fails with HTTP 429 on CI; CI does not run lint checks.
+        checkReleaseBuilds = false
+    }
 }
 
 dependencies {
