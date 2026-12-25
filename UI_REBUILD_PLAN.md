@@ -10,7 +10,17 @@ drawable/resource rule set, and an extra crash surface while only `MainActivity`
 `OnboardingActivity` used it. Everything else is already XML. Rebuilding the remaining two
 flows in XML gives one palette, one view system, and one state-restoration mechanism.
 
-## Status: Phases 0–3 implemented; Phases 4–5 next
+## Status: Phases 0–5 implemented (reference-aligned editor & centralized settings)
+
+### Phase 4 — Editor chrome reshaping (implemented)
+- `activity_editor.xml` mirrors the reference shell: dimmed `DrawerLayout` (`@color/surface_dim`), 28dp rounded `MaterialCardView` content card including `content_editor.xml`, and a `NavigationView` start drawer including `layout_editor_sidebar.xml` (bind included roots by their own IDs).
+- `content_editor.xml`: `AppBarLayout` with icon-only `MaterialToolbar` (`menu_editor.xml`), `LinearProgressIndicator`, and scrollable `TabLayout` file tabs (`item_editor_tab.xml`); two-row icon search/replace bar (case + regex toggles); `IdeCodeEditor`; status bar; and `layout_editor_bottom_sheet.xml` with `BottomSheetBehavior` (40dp peek, 56dp status/swipe-hint header, clear/share FABs, icon `TabLayout` in `BottomSheetFragment`).
+- `layout_editor_sidebar.xml`: 56dp `NavigationRailView` (launcher header + `menu_editor_sidebar.xml`: File tree, Build variants, Terminal, Preferences, Close project), title, and `EditorSidebarFragment` with file filter, build variant chooser, and a working shell terminal.
+- `IdeCodeEditor.applyPreferences()` wires all reference editor options (font size, tab size, color scheme, 5 non-printable flags, ligatures, custom font, soft tabs, word wrap, magnifier, ICU, auto-save, visible password, backspace behavior, sticky scroll, pin line numbers, highlight current line, cursor animation, diagnostics); `IdeXmlFormatter` honors all 15 XML formatting preferences via the ported LemMinX `XmlBuilder`.
+
+### Phase 5 — Settings, SDK manager, crash screen (implemented)
+- `PreferencesActivity` is the single Settings hub (`prefs_root.xml` -> `prefs_general.xml`, `prefs_editor.xml`, `prefs_nonprintable.xml`, `prefs_java_xml.xml`, `prefs_sdk.xml`, `prefs_about.xml`), with `EXTRA_CATEGORY` deep-links, a Material `Slider` font-size dialog (`layout_text_size_slider.xml`, `TextSizePreference`), and `preferenceManager.sharedPreferencesName = "androidide_prefs"` so every XML preference and `IdePreferences` getter share one store and existing installs migrate cleanly.
+- All settings entry points (main home action, main overflow, editor overflow, editor drawer rail) open `PreferencesActivity`; `SdkManagerActivity` remains the distinct platform installer. Home Terminal opens a working shell dialog, Donate/Docs open real URLs, and no shortcut is decorative.
 
 ### Phase 0 — Compose removal & editor rendering fix (implemented)
 

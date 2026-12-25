@@ -101,7 +101,6 @@
 
     <!-- Preferences -->
     <string name="prefs_title">Preferences</string>
-    <string name="prefs_category_editor">Editor</string>
     <string name="prefs_theme">Theme</string>
     <string name="prefs_font_size">Font size (sp)</string>
     <string name="prefs_tab_size">Tab width (spaces)</string>

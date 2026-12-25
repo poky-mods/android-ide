@@ -16,6 +16,11 @@
 ## Dialogs
 - All `AlertDialog.Builder` instantiations have been replaced with `MaterialAlertDialogBuilder` for Material Design dialogs in `MainActivity.kt`, `EditorActivity.java`, `SdkManagerActivity.java`, and `TextSizePreference.java`.
 
+## Centralized settings & editor chrome
+- `PreferencesActivity` is the ONLY settings screen (`prefs_root.xml` hub -> `prefs_general.xml`, `prefs_editor.xml`, `prefs_nonprintable.xml`, `prefs_java_xml.xml`, `prefs_sdk.xml`, `prefs_about.xml`). All preference fragments set `preferenceManager.sharedPreferencesName = IdePreferences.PREF_NAME` (`androidide_prefs`) so XML preferences and Java getters share one store; legacy int font size / string tab size reads are tolerated. `IdeApplication.notifyPreferencesChanged()` notifies live editors; `PreferencesActivity.EXTRA_CATEGORY` deep-links to a category.
+- `EditorActivity` uses `activity_editor.xml` (dimmed `DrawerLayout` + 28dp rounded `MaterialCardView` + `NavigationView` rail sidebar), `content_editor.xml` (`AppBarLayout` + `TabLayout` file tabs + icon search bar + `IdeCodeEditor` + status bar + bottom sheet), and `layout_editor_bottom_sheet.xml` (`BottomSheetBehavior` 40dp peek / 56dp header + clear/share FABs). `EditorSidebarFragment` hosts the rail destinations (file tree filter, build variants, working shell terminal, Preferences, Close project).
+- `IdeXmlFormatter` implements Sora `Formatter` using the ported LemMinX `DOMParser` + `XmlBuilder` and reads all 15 XML formatting preferences; Java/XML indentation and completion honor soft tabs, tab size, Google Java Style and `completions_match_lower`.
+
 ## Architecture
 - `com.androidide.core`: `IdeApplication`, `Environment`, `IdePreferences`, `SdkManager`, `ProjectInfo`, `UiTheme`.
 - `com.androidide.project`: `GradleConfigParser`, `ProjectScanner`, `ProjectWorkspace`, `ProjectTemplateGenerator` (JVM fallback), `TemplateProjectCreator` (XML/template-engine bridge).
@@ -34,6 +39,7 @@
 
 ## Build and verification
 - **Never invoke a local compiler/toolchain here** — compilation is done in GitHub CI (`.github/workflows/android-ci.yml`: `gradle assembleDebug testDebugUnitTest`) or on a PC.
+- Static checks: `python3 tmp/verify_rebuild.py` (XML, local resources, Java/Kotlin `R.*`, `findViewById`, fragment/preference classes, preference keys, single settings activity), `python3 tmp/check_res.py`, `python3 tmp/check_themes.py`.
 - GitHub repo is `poky-mods/android-ide`; `/workspace/.git` is sync metadata, so use `gh -R poky-mods/android-ide` (e.g. `gh run list -R poky-mods/android-ide`, `gh run view <id> -R poky-mods/android-ide --log-failed`). Local files only reach CI after a commit/push.
 - `app/build.gradle.kts` sets `lint.checkReleaseBuilds = false`: AGP's `lintVitalAnalyzeRelease` resolves an extra detached dependency graph from Maven Central and intermittently fails with HTTP 429 on CI; CI does not run lint.
 - Do not add local shims for `org.jetbrains.annotations.*` (e.g. `NotNull`): they collide with the real `org.jetbrains:annotations` dependency at D8 dex merging; keep `org.jetbrains:annotations` as an explicit dependency instead.
