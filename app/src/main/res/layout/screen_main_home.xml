@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingVertical="@dimen/ide_space_24">
+
+        <ImageView
+            android:layout_width="@dimen/ide_hero_size"
+            android:layout_height="@dimen/ide_hero_size"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_launcher_main" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ide_space_16"
+            android:gravity="center_horizontal"
+            android:text="@string/get_started"
+            android:textAppearance="@style/TextAppearance.Ide.TitleLarge" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/ide_space_24"
+            android:layout_marginTop="@dimen/ide_space_8"
+            android:gravity="center_horizontal"
+            android:text="@string/msg_create_new_project_greeting"
+            android:textAppearance="@style/TextAppearance.Ide.BodyMedium" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/home_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ide_space_24"
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/ide_space_16"
+            android:layout_marginTop="@dimen/ide_space_16"
+            android:text="@string/recent_projects"
+            android:textAppearance="@style/TextAppearance.Ide.TitleMedium" />
+
+        <TextView
+            android:id="@+id/home_no_recent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/ide_space_16"
+            android:layout_marginTop="@dimen/ide_space_8"
+            android:text="@string/no_recent_projects"
+            android:textAppearance="@style/TextAppearance.Ide.BodyMedium" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/home_recent_projects"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ide_space_8"
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/ide_space_12" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

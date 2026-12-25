@@ -98,9 +98,9 @@ public abstract class TokenAnalyzer implements AnalyzeManager {
     }
 
     protected static long style(int colorId, boolean bold, boolean italic) {
-        return TextStyle.makeStyle(colorId,
-                io.github.rosemoe.sora.widget.schemes.EditorColorScheme.TEXT_NORMAL,
-                bold, italic, false);
+        // Background color id 0 means "no span background". Passing TEXT_NORMAL here
+        // would paint the text color as a solid rectangle behind every styled token.
+        return TextStyle.makeStyle(colorId, 0, bold, italic, false);
     }
 
     protected static void addProblem(DiagnosticsContainer container, int start, int end,

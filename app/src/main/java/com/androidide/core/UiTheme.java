@@ -8,13 +8,8 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/** Shared light/dark resolution for Compose, XML views, and the editor color scheme. */
+/** Shared light/dark resolution for XML views and the Sora editor color scheme. */
 public final class UiTheme {
-
-    private static final List<Runnable> listeners = new CopyOnWriteArrayList<>();
 
     private UiTheme() {
     }
@@ -47,22 +42,6 @@ public final class UiTheme {
         if (AppCompatDelegate.getDefaultNightMode() != mode) {
             AppCompatDelegate.setDefaultNightMode(mode);
         }
-        notifyChanged();
-    }
-
-    /** Notifies in-process UI subscribers (Compose themes) after a night-mode change. */
-    public static void notifyChanged() {
-        for (Runnable listener : listeners) {
-            listener.run();
-        }
-    }
-
-    public static void addThemeChangeListener(Runnable listener) {
-        listeners.add(listener);
-    }
-
-    public static void removeThemeChangeListener(Runnable listener) {
-        listeners.remove(listener);
     }
 
     /** Syncs status/navigation bar icon contrast with the activity's current UI mode. */

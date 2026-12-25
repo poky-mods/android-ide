@@ -2,10 +2,13 @@
 <resources>
     <!-- Shared base theme. Kept as a separate style so values-night can inherit from it
          (a style cannot reference itself as its own parent across configurations). -->
-    <style name="Theme.AndroidIDE.Base" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.AndroidIDE.Base" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorOnPrimary">@color/on_color_primary</item>
         <item name="colorPrimaryDark">@color/color_primary_dark</item>
         <item name="colorAccent">@color/color_accent</item>
+        <item name="colorSecondary">@color/color_accent</item>
+        <item name="colorOnSecondary">@color/on_color_accent</item>
         <item name="android:windowBackground">@color/background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

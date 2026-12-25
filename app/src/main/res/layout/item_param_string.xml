@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/param_string_layout"
+    style="@style/Widget.Ide.TextInput"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/ide_space_12">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/param_string_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:singleLine="true"
+        android:textColor="@color/text_primary" />
+</com.google.android.material.textfield.TextInputLayout>

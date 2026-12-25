@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ide_space_4">4dp</dimen>
+    <dimen name="ide_space_8">8dp</dimen>
+    <dimen name="ide_space_12">12dp</dimen>
+    <dimen name="ide_space_16">16dp</dimen>
+    <dimen name="ide_space_24">24dp</dimen>
+    <dimen name="ide_space_32">32dp</dimen>
+
+    <dimen name="ide_corner_card">12dp</dimen>
+    <dimen name="ide_corner_button">14dp</dimen>
+    <dimen name="ide_corner_hero">20dp</dimen>
+    <dimen name="ide_button_height">48dp</dimen>
+    <dimen name="ide_tab_height">40dp</dimen>
+    <dimen name="ide_icon_badge">40dp</dimen>
+    <dimen name="ide_hero_size">72dp</dimen>
+    <dimen name="ide_drawer_width">280dp</dimen>
+</resources>

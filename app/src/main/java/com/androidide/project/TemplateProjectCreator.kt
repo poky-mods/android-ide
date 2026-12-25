@@ -11,7 +11,7 @@ import com.itsaky.androidide.utils.TemplateRecipeExecutor
 import java.io.File
 
 /**
- * Bridge between the Compose project-creation UI and the ported AndroidIDE
+ * Bridge between the XML project-creation UI and the ported AndroidIDE
  * template engine. Executes the exact reference template recipes.
  */
 object TemplateProjectCreator {

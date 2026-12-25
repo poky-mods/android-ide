@@ -4,38 +4,72 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="32dp">
+    android:paddingHorizontal="@dimen/ide_space_24"
+    android:paddingVertical="@dimen/ide_space_32"
+    android:background="@color/background">
+
+    <ImageView
+        android:id="@+id/slide_icon"
+        android:layout_width="@dimen/ide_hero_size"
+        android:layout_height="@dimen/ide_hero_size"
+        android:layout_marginBottom="@dimen/ide_space_24"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_launcher_main" />
 
     <TextView
         android:id="@+id/slide_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="@color/text_primary" />
+        android:gravity="center_horizontal"
+        android:textAppearance="@style/TextAppearance.Ide.TitleLarge" />
 
     <TextView
         android:id="@+id/slide_body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:textSize="15sp"
+        android:layout_marginTop="@dimen/ide_space_16"
+        android:gravity="center_horizontal"
         android:lineSpacingExtra="4dp"
-        android:textColor="@color/text_secondary" />
+        android:textAppearance="@style/TextAppearance.Ide.BodyMedium" />
 
-    <ProgressBar
-        android:id="@+id/slide_setup_progress"
-        style="?android:attr/progressBarStyleHorizontal"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/slide_setup_card"
+        style="@style/Widget.Ide.SurfaceCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
-        android:visibility="gone" />
+        android:layout_marginTop="@dimen/ide_space_24"
+        android:visibility="gone">
 
-    <TextView
-        android:id="@+id/slide_setup_status"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/color_accent"
-        android:visibility="gone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/ide_space_16">
+
+            <TextView
+                android:id="@+id/slide_setup_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:textColor="@color/color_accent"
+                android:textAppearance="@style/TextAppearance.Ide.BodyMedium" />
+
+            <ProgressBar
+                android:id="@+id/slide_setup_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ide_space_12"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/slide_setup_percent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ide_space_8"
+                android:gravity="center_horizontal"
+                android:textAppearance="@style/TextAppearance.Ide.MonoBodySmall"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

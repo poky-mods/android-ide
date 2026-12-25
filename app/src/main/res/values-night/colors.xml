@@ -5,7 +5,9 @@
     <color name="rippleHighlightColor">#85121212</color>
     <color name="color_primary">#4EC9B0</color>
     <color name="color_primary_dark">#0D47A1</color>
+    <color name="on_color_primary">#121212</color>
     <color name="color_accent">#4EC9B0</color>
+    <color name="on_color_accent">#121212</color>
     <color name="background">#121212</color>
     <color name="surface">#1E1E1E</color>
     <color name="surface_alt">#252526</color>
@@ -17,4 +19,6 @@
     <color name="diagnostic_error">#F14C4C</color>
     <color name="diagnostic_warning">#CCA700</color>
     <color name="diagnostic_success">#4EC9B0</color>
+    <color name="icon_badge_bg">#1B3A4B</color>
+    <color name="setup_card_bg">#252526</color>
 </resources>

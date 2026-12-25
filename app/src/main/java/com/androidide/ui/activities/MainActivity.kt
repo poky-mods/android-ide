@@ -4,65 +4,54 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
 import android.widget.EditText
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.compose.setContent
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.core.view.WindowCompat
+import androidx.core.view.ViewCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.androidide.R
 import com.androidide.core.Environment
 import com.androidide.core.IdePreferences
+import com.androidide.databinding.ActivityMainBinding
+import com.androidide.databinding.ScreenMainHomeBinding
+import com.androidide.databinding.ScreenTemplateDetailsBinding
+import com.androidide.databinding.ScreenTemplateListBinding
 import com.androidide.project.ProjectScanner
 import com.androidide.project.TemplateProjectCreator
-import com.androidide.ui.compose.AndroidIdeTheme
-import com.androidide.ui.compose.MainHomeScreen
-import com.androidide.ui.compose.TemplateDetailsScreen
-import com.androidide.ui.compose.TemplateListScreen
-import com.androidide.ui.compose.referenceMainActions
+import com.androidide.ui.adapters.MainActionAdapter
+import com.androidide.ui.adapters.ProjectListAdapter
+import com.androidide.ui.adapters.TemplateListAdapter
+import com.androidide.ui.adapters.TemplateParamsAdapter
 import com.androidide.util.TaskRunner
 import com.itsaky.androidide.app.BaseApplication
+import com.itsaky.androidide.templates.EnumParameter
 import com.itsaky.androidide.templates.Template
 import org.eclipse.jgit.api.Git
 import java.io.File
 
-/** Compose launcher matching AndroidIDE's 3-screen project creation flow. */
-class MainActivity : ComponentActivity() {
+/** XML launcher matching AndroidIDE's 3-screen project creation flow. */
+class MainActivity : BaseIdeActivity() {
 
-    companion object {
-        const val SCREEN_MAIN = 0
-        const val SCREEN_TEMPLATE_LIST = 1
-        const val SCREEN_TEMPLATE_DETAILS = 2
-
-        private const val STATE_SCREEN = "main_screen"
-        private const val STATE_TEMPLATE_ID = "main_selected_template"
-        private const val STATE_CREATING = "main_creating_project"
-        private const val STATE_LAST_PROJECT_PROMPTED = "main_last_project_prompted"
-    }
-
-    private var screen by mutableIntStateOf(SCREEN_MAIN)
-    private var selectedTemplate by mutableStateOf<Template<*>?>(null)
-    private var creatingProject by mutableStateOf(false)
-    private var lastProjectPrompted = false
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var homeBinding: ScreenMainHomeBinding
+    private lateinit var listBinding: ScreenTemplateListBinding
+    private lateinit var detailsBinding: ScreenTemplateDetailsBinding
     private lateinit var openFolderLauncher: ActivityResultLauncher<Uri?>
+    private lateinit var templateListAdapter: TemplateListAdapter
+    private lateinit var recentAdapter: ProjectListAdapter
+
+    private var screen = SCREEN_MAIN
+    private var selectedTemplate: Template<*>? = null
+    private var creatingProject = false
+    private var lastProjectPrompted = false
+    private val formValues = mutableMapOf<Int, Any>()
 
     private val backCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
@@ -74,12 +63,45 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         BaseApplication.setInstance(this)
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        homeBinding = ScreenMainHomeBinding.bind(binding.root)
+        listBinding = ScreenTemplateListBinding.bind(binding.root)
+        detailsBinding = ScreenTemplateDetailsBinding.bind(binding.root)
+        setSupportActionBar(binding.mainToolbar)
         onBackPressedDispatcher.addCallback(this, backCallback)
 
         openFolderLauncher = registerForActivityResult(
             ActivityResultContracts.OpenDocumentTree()
         ) { uri -> uri?.let { fromTreeUri(it)?.let(::openProject) } }
+
+        homeBinding.homeActions.layoutManager = LinearLayoutManager(this)
+        homeBinding.homeActions.adapter = MainActionAdapter(::onMainAction)
+        recentAdapter = ProjectListAdapter { openProject(it) }
+        homeBinding.homeRecentProjects.layoutManager = LinearLayoutManager(this)
+        homeBinding.homeRecentProjects.adapter = recentAdapter
+        refreshRecentProjects()
+
+        val spanCount = when {
+            resources.configuration.screenWidthDp >= 960 -> 4
+            resources.configuration.screenWidthDp >= 600 -> 3
+            else -> 2
+        }
+        templateListAdapter = TemplateListAdapter { template ->
+            selectedTemplate = template
+            initializeFormValues(template)
+            navigateTo(SCREEN_TEMPLATE_DETAILS)
+        }
+        listBinding.templateGrid.layoutManager = GridLayoutManager(this, spanCount)
+        listBinding.templateGrid.adapter = templateListAdapter
+        templateListAdapter.submitTemplates(cachedTemplates())
+
+        detailsBinding.buttonPrevious.setOnClickListener {
+            navigateTo(SCREEN_TEMPLATE_LIST)
+        }
+        detailsBinding.buttonCreate.setOnClickListener {
+            selectedTemplate?.let(::createProject)
+        }
 
         if (savedInstanceState != null) {
             screen = savedInstanceState.getInt(STATE_SCREEN, SCREEN_MAIN)
@@ -89,53 +111,17 @@ class MainActivity : ComponentActivity() {
             if (templateId != null) {
                 selectedTemplate = cachedTemplates().firstOrNull { it.templateId == templateId }
             }
-        }
-        backCallback.isEnabled = screen != SCREEN_MAIN
-
-        setContent {
-            AndroidIdeTheme {
-                AnimatedContent(
-                    targetState = screen,
-                    modifier = Modifier.fillMaxSize(),
-                    transitionSpec = {
-                        val horizontal = (initialState == SCREEN_TEMPLATE_LIST &&
-                                targetState == SCREEN_TEMPLATE_DETAILS) ||
-                                (initialState == SCREEN_TEMPLATE_DETAILS &&
-                                        targetState == SCREEN_TEMPLATE_LIST)
-                        val forward = targetState > initialState
-                        if (horizontal) {
-                            (slideInHorizontally(tween(250)) { if (forward) it else -it } + fadeIn()) togetherWith
-                                    (slideOutHorizontally(tween(250)) { if (forward) -it else it } + fadeOut())
-                        } else {
-                            (slideInVertically(tween(250)) { if (forward) it else -it } + fadeIn()) togetherWith
-                                    (slideOutVertically(tween(250)) { if (forward) -it else it } + fadeOut())
-                        }
-                    },
-                    label = "mainScreens"
-                ) { current ->
-                    when (current) {
-                        SCREEN_MAIN -> MainHomeScreen(referenceMainActions(), ::onMainAction)
-                        SCREEN_TEMPLATE_LIST -> TemplateListScreen(
-                            templates = cachedTemplates(),
-                            onSelect = { template ->
-                                selectedTemplate = template
-                                navigateTo(SCREEN_TEMPLATE_DETAILS)
-                            },
-                            onExit = { navigateTo(SCREEN_MAIN) }
-                        )
-                        else -> selectedTemplate?.let { template ->
-                            TemplateDetailsScreen(
-                                template = template,
-                                creating = creatingProject,
-                                onPrevious = { navigateTo(SCREEN_TEMPLATE_LIST) },
-                                onCreate = { values -> createProject(template, values) }
-                            )
-                        }
-                    }
-                }
+            selectedTemplate?.let { template ->
+                initializeFormValues(template)
+                restoreFormValues(template, savedInstanceState)
+                bindTemplateDetails(template)
             }
         }
 
+        if (screen == SCREEN_TEMPLATE_DETAILS && selectedTemplate == null) {
+            screen = SCREEN_TEMPLATE_LIST
+        }
+        showScreen(screen, animate = false)
         if (savedInstanceState == null) {
             openLastProject()
         }
@@ -144,17 +130,135 @@ class MainActivity : ComponentActivity() {
     private fun cachedTemplates(): List<Template<*>> =
         runCatching { TemplateProjectCreator.templates() }.getOrDefault(emptyList())
 
+    private fun initializeFormValues(template: Template<*>) {
+        formValues.clear()
+        template.parameters.forEach { param ->
+            param.value?.let { formValues[param.name] = it }
+        }
+    }
+
+    private fun bindTemplateDetails(template: Template<*>) {
+        detailsBinding.templateParams.adapter = TemplateParamsAdapter(template.parameters, formValues)
+            .apply { enabled = !creatingProject }
+        detailsBinding.creatingProgress.visibility = if (creatingProject) View.VISIBLE else View.GONE
+        detailsBinding.buttonPrevious.isEnabled = !creatingProject
+        detailsBinding.buttonCreate.isEnabled = !creatingProject
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(STATE_SCREEN, screen)
         outState.putString(STATE_TEMPLATE_ID, selectedTemplate?.templateId)
         outState.putBoolean(STATE_CREATING, creatingProject)
         outState.putBoolean(STATE_LAST_PROJECT_PROMPTED, lastProjectPrompted)
+        selectedTemplate?.parameters?.forEach { param ->
+            val value = formValues[param.name] ?: return@forEach
+            val encoded = when (value) {
+                is Enum<*> -> "enum:${value.name}"
+                is Boolean -> "bool:$value"
+                else -> "str:$value"
+            }
+            outState.putString("$STATE_FORM_PREFIX${param.name}", encoded)
+        }
+    }
+
+    private fun restoreFormValues(template: Template<*>, state: Bundle) {
+        template.parameters.forEach { param ->
+            val encoded = state.getString("$STATE_FORM_PREFIX${param.name}") ?: return@forEach
+            val restored = when {
+                encoded.startsWith("enum:") -> {
+                    val name = encoded.removePrefix("enum:")
+                    @Suppress("UNCHECKED_CAST")
+                    (param as? EnumParameter<*>)?.value?.javaClass?.enumConstants
+                        ?.firstOrNull { (it as Enum<*>).name == name }
+                }
+                encoded.startsWith("bool:") -> encoded.removePrefix("bool:").toBooleanStrictOrNull()
+                encoded.startsWith("str:") -> encoded.removePrefix("str:")
+                else -> encoded
+            }
+            if (restored != null) formValues[param.name] = restored
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.menu_sdk_manager -> {
+            startActivity(Intent(this, SdkManagerActivity::class.java))
+            true
+        }
+        R.id.menu_preferences -> {
+            startActivity(Intent(this, PreferencesActivity::class.java))
+            true
+        }
+        else -> super.onOptionsItemSelected(item)
+    }
+
+    private fun showScreen(next: Int, animate: Boolean = true) {
+        screen = next
+        backCallback.isEnabled = next != SCREEN_MAIN
+        val views = listOf(homeBinding.root, listBinding.root, detailsBinding.root)
+        val target = views[next]
+        views.forEachIndexed { index, view ->
+            if (index == next) {
+                view.visibility = View.VISIBLE
+            } else {
+                view.visibility = View.GONE
+                ViewCompat.animate(view).cancel()
+            }
+        }
+        when (next) {
+            SCREEN_MAIN -> {
+                binding.mainToolbar.title = getString(R.string.app_name)
+                binding.mainToolbar.navigationIcon = null
+                refreshRecentProjects()
+            }
+            SCREEN_TEMPLATE_LIST -> {
+                binding.mainToolbar.title = getString(R.string.new_project)
+                binding.mainToolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+                binding.mainToolbar.navigationIcon?.setTint(
+                    androidx.core.content.ContextCompat.getColor(this, R.color.text_primary)
+                )
+                binding.mainToolbar.setNavigationOnClickListener { navigateTo(SCREEN_MAIN) }
+            }
+            else -> {
+                binding.mainToolbar.title =
+                    getString(selectedTemplate?.templateName ?: R.string.create_project)
+                binding.mainToolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+                binding.mainToolbar.navigationIcon?.setTint(
+                    androidx.core.content.ContextCompat.getColor(this, R.color.text_primary)
+                )
+                binding.mainToolbar.setNavigationOnClickListener {
+                    if (!creatingProject) navigateTo(SCREEN_TEMPLATE_LIST)
+                }
+            }
+        }
+        if (animate) {
+            target.alpha = 0f
+            target.translationY = 16f
+            ViewCompat.animate(target)
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(200L)
+                .start()
+        } else {
+            target.alpha = 1f
+            target.translationY = 0f
+        }
     }
 
     private fun navigateTo(next: Int) {
-        screen = next
-        backCallback.isEnabled = next != SCREEN_MAIN
+        if (creatingProject) return
+        showScreen(next)
+    }
+
+    private fun refreshRecentProjects() {
+        val files = IdePreferences.getRecentProjects().map(::File).filter { it.isDirectory }
+        recentAdapter.setProjects(files)
+        homeBinding.homeNoRecent.visibility = if (files.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun onMainAction(id: Int) {
@@ -168,11 +272,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun createProject(template: Template<*>, values: Map<Int, Any>) {
+    private fun createProject(template: Template<*>) {
         if (creatingProject) return
         creatingProject = true
+        bindTemplateDetails(template)
         TaskRunner.run({
-            TemplateProjectCreator.create(template, values)
+            TemplateProjectCreator.create(template, formValues.toMap())
         }, object : TaskRunner.ResultCallback<File> {
             override fun onSuccess(result: File) {
                 creatingProject = false
@@ -184,6 +289,7 @@ class MainActivity : ComponentActivity() {
 
             override fun onError(error: Throwable) {
                 creatingProject = false
+                bindTemplateDetails(template)
                 Toast.makeText(this@MainActivity,
                     error.cause?.message ?: error.message ?: getString(R.string.project_creation_failed),
                     Toast.LENGTH_LONG).show()
@@ -274,5 +380,17 @@ class MainActivity : ComponentActivity() {
             return File("/storage/emulated/0", path.substring(tree + "/tree/primary:".length))
         }
         return if (path.startsWith("/")) File(path) else null
+    }
+
+    private companion object {
+        const val SCREEN_MAIN = 0
+        const val SCREEN_TEMPLATE_LIST = 1
+        const val SCREEN_TEMPLATE_DETAILS = 2
+
+        const val STATE_SCREEN = "main_screen"
+        const val STATE_TEMPLATE_ID = "main_selected_template"
+        const val STATE_CREATING = "main_creating_project"
+        const val STATE_LAST_PROJECT_PROMPTED = "main_last_project_prompted"
+        const val STATE_FORM_PREFIX = "main_form_"
     }
 }

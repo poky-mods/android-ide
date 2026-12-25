@@ -17,7 +17,7 @@ import kotlin.system.exitProcess
  * with the same restart action in the toolbar and the footer, plus copy and exit.
  *
  * The UI is a plain XML layout ([R.layout.activity_crash]) on purpose: this activity is the last
- * resort for Compose composition errors, so it must not touch Compose or the crashed screen's state.
+ * resort for UI failures, so it must not depend on the crashed screen's view state.
  */
 class CrashActivity : BaseIdeActivity() {
 

@@ -25,9 +25,9 @@ import kotlin.system.exitProcess
  *
  * ANRs are detected by the vendored ANR-WatchDog (`com.github.anrwatchdog`) started from
  * [install]; its listener routes into [handleFatal] so both crash kinds share one report format
- * and one `handling` guard. This is what catches Compose composition/recomposition failures,
- * because those surface as ordinary uncaught exceptions on the main thread. [CrashActivity] keeps
- * a plain XML layout (no Compose) so it can still inflate and render when the UI stack is broken.
+ * and one `handling` guard. This catches UI inflation/recomposition failures because those
+ * surface as ordinary uncaught exceptions on the main thread. [CrashActivity] keeps a plain XML
+ * layout so it can still inflate and render when the crashed screen's view hierarchy is broken.
  */
 object CrashHandler {
 

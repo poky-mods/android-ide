@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -7,59 +8,29 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/main_toolbar"
+        style="@style/Widget.Ide.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/surface"
-        app:title="@string/app_name"
-        xmlns:app="http://schemas.android.com/apk/res-auto" />
+        app:title="@string/app_name" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="16dp">
-
-        <Button
-            android:id="@+id/button_new_project"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:text="@string/new_project" />
-
-        <Button
-            android:id="@+id/button_open_project"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:text="@string/open_project" />
-
-        <Button
-            android:id="@+id/button_clone_project"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:text="@string/clone_project" />
-    </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
-        android:text="@string/recent_projects"
-        android:textStyle="bold"
-        android:textColor="@color/text_primary" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recent_projects"
+    <FrameLayout
+        android:id="@+id/main_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingHorizontal="12dp" />
+        android:layout_weight="1">
+
+        <include
+            android:id="@+id/screen_home"
+            layout="@layout/screen_main_home" />
+
+        <include
+            android:id="@+id/screen_template_list"
+            layout="@layout/screen_template_list"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/screen_template_details"
+            layout="@layout/screen_template_details"
+            android:visibility="gone" />
+    </FrameLayout>
 </LinearLayout>

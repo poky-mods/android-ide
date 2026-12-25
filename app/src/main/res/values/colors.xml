@@ -7,7 +7,9 @@
     <color name="splash_icon_tint">@color/primaryIconColor</color>
     <color name="color_primary">#1565C0</color>
     <color name="color_primary_dark">#0D47A1</color>
+    <color name="on_color_primary">#FFFFFF</color>
     <color name="color_accent">#00796B</color>
+    <color name="on_color_accent">#FFFFFF</color>
     <color name="background">#FAFBFC</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_alt">#F0F3F7</color>
@@ -19,4 +21,6 @@
     <color name="diagnostic_error">#C62828</color>
     <color name="diagnostic_warning">#A66A00</color>
     <color name="diagnostic_success">#00796B</color>
+    <color name="icon_badge_bg">#E3F2FD</color>
+    <color name="setup_card_bg">#F0F3F7</color>
 </resources>
