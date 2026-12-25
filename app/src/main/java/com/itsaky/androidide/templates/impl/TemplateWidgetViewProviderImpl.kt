@@ -40,6 +40,7 @@ import com.androidide.databinding.LayoutCheckboxBinding
 import com.androidide.databinding.LayoutSpinnerBinding
 import com.androidide.databinding.LayoutTextfieldBinding
 import com.itsaky.androidide.utils.ServiceLoader
+import com.itsaky.androidide.utils.findFirstOrThrow
 import com.itsaky.androidide.utils.SingleTextWatcher
 
 

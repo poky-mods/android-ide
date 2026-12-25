@@ -18,6 +18,7 @@
 package com.itsaky.androidide.templates
 
 import com.itsaky.androidide.utils.ServiceLoader
+import com.itsaky.androidide.utils.findFirstOrThrow
 
 /**
  * An [ITemplateProvider] provides templates to the IDE.

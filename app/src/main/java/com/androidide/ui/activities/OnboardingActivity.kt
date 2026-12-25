@@ -193,7 +193,7 @@ class OnboardingActivity : ComponentActivity() {
                 }
             }
             true
-        }, object : TaskRunner.ResultCallback<Boolean>() {
+        }, object : TaskRunner.ResultCallback<Boolean> {
             override fun onSuccess(result: Boolean) {
                 setupRunning = false
                 setupSucceeded = true

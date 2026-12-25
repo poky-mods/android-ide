@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
     private var previousScreen = -1
     private var selectedTemplate by mutableStateOf<Template<*>?>(null)
     private var creatingProject by mutableStateOf(false)
-    private lateinit var openFolderLauncher: ActivityResultLauncher<Uri>
+    private lateinit var openFolderLauncher: ActivityResultLauncher<Uri?>
 
     private val backCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
@@ -145,7 +145,7 @@ class MainActivity : ComponentActivity() {
         creatingProject = true
         TaskRunner.run({
             TemplateProjectCreator.create(template, values)
-        }, object : TaskRunner.ResultCallback<File>() {
+        }, object : TaskRunner.ResultCallback<File> {
             override fun onSuccess(result: File) {
                 creatingProject = false
                 Toast.makeText(this@MainActivity, R.string.project_created_successfully,
@@ -206,7 +206,7 @@ class MainActivity : ComponentActivity() {
                     val dir = File(Environment.getProjectsDir(), name.ifEmpty { "cloned_project" })
                     if (dir.exists()) throw IllegalStateException("Directory already exists: ${dir.name}")
                     Git.cloneRepository().setURI(normalized).setDirectory(dir).call().use { dir }
-                }, object : TaskRunner.ResultCallback<File>() {
+                }, object : TaskRunner.ResultCallback<File> {
                     override fun onSuccess(result: File) = openProject(result)
                     override fun onError(error: Throwable) {
                         Toast.makeText(this@MainActivity, error.message, Toast.LENGTH_LONG).show()

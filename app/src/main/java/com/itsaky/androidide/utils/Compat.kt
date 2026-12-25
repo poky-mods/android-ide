@@ -13,7 +13,7 @@ import java.util.stream.Stream
 object ServiceLoader {
     @JvmStatic
     fun <T> load(service: Class<T>): Stream<T> =
-        java.util.ServiceLoader.load(service).stream().map { it }
+        java.util.ServiceLoader.load(service).stream().map { it.get() }
 }
 
 fun <T> Stream<T>.findFirstOrThrow(): T =

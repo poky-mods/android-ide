@@ -132,6 +132,7 @@ dependencies {
 
     // Lightweight JSON + Git support for project configuration and cloning.
     implementation("com.google.code.gson:gson:2.11.0")
+    implementation("org.eclipse.lsp4j:org.eclipse.lsp4j.jsonrpc:0.22.0")
     implementation("org.eclipse.jgit:org.eclipse.jgit:6.8.0.202311291450-r")
 
     testImplementation("junit:junit:4.13.2")

@@ -197,7 +197,9 @@ fun TemplateDetailsScreen(
 ) {
     val values = remember(template) {
         mutableStateMapOf<Int, Any>().apply {
-            template.parameters.forEach { put(it.name, it.value) }
+            template.parameters.forEach { param ->
+                param.value?.let { value -> put(param.name, value) }
+            }
         }
     }
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
@@ -233,8 +235,8 @@ fun TemplateDetailsScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun <T : Any> ParameterField(
-    param: Parameter<T>,
+private fun ParameterField(
+    param: Parameter<*>,
     current: Any?,
     enabled: Boolean,
     onValue: (Any) -> Unit
@@ -248,14 +250,14 @@ private fun <T : Any> ParameterField(
         ) {
             Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
             Switch(
-                checked = (current as? Boolean) ?: param.value,
+                checked = (current as? Boolean) ?: (param.value as? Boolean ?: false),
                 onCheckedChange = { onValue(it) },
                 enabled = enabled
             )
         }
 
         is EnumParameter<*> -> {
-            val constants = param.value.javaClass.enumConstants?.toList().orEmpty()
+            val constants = param.value?.javaClass?.enumConstants?.toList().orEmpty()
             @Suppress("UNCHECKED_CAST")
             val display = param.displayName as? ((Any) -> String)?
             var expanded by remember { mutableStateOf(false) }
@@ -285,7 +287,7 @@ private fun <T : Any> ParameterField(
         }
 
         is StringParameter -> OutlinedTextField(
-            value = (current as? String) ?: param.value,
+            value = (current as? String) ?: (param.value as? String ?: ""),
             onValueChange = onValue,
             label = { Text(label) },
             modifier = Modifier.fillMaxWidth(),
@@ -294,7 +296,7 @@ private fun <T : Any> ParameterField(
         )
 
         else -> OutlinedTextField(
-            value = current?.toString() ?: param.value.toString(),
+            value = current?.toString() ?: param.value?.toString() ?: "",
             onValueChange = onValue,
             label = { Text(label) },
             modifier = Modifier.fillMaxWidth(),

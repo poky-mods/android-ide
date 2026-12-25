@@ -20,6 +20,7 @@ package com.itsaky.androidide.templates
 import android.content.Context
 import android.view.View
 import com.itsaky.androidide.utils.ServiceLoader
+import com.itsaky.androidide.utils.findFirstOrThrow
 
 /**
  * [ITemplateWidgetViewProvider] creates [views][View] for various type of [widgets][Widget].

@@ -17,7 +17,7 @@ import java.io.File
 object TemplateProjectCreator {
 
     @JvmStatic
-    fun templates(): List<Template<*>> = ITemplateProvider.getInstance().templates
+    fun templates(): List<Template<*>> = ITemplateProvider.getInstance().getTemplates()
 
     @JvmStatic
     fun labelOf(param: Parameter<*>): String =
