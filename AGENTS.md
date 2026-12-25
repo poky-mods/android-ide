@@ -5,7 +5,7 @@
 - Launcher icon is copied verbatim from `reference/core/resources/src/main/res/mipmap-*`.
 - `com.androidide.ui.compose` + `MainActivity` / `OnboardingActivity` port AndroidIDE's 3-screen Compose flow (main actions -> Flexbox/grid template list -> recipe-driven template details).
 - `app/src/main/assets/templates/**` (45 files) and `app/src/main/assets/common/gradle-wrapper.zip` are copied verbatim from the reference; `app/src/main/java/com/itsaky/androidide/templates/**` (76 Kotlin files) plus verbatim LemMinX XML-builder and AAPT config support classes port the exact AndroidIDE template engine (8 templates, Java and Kotlin output).
-- Narrow compatibility shims under `com.android.SdkConstants`, `com.android.utils.ILogger`, `com.itsaky.androidide.{app,managers,utils,xml.permissions}` bridge reference-internal APIs; `jdkx.lang.model.*` is substituted with `javax.lang.model.*`.
+- Narrow compatibility shims under `com.android.SdkConstants`, `com.android.utils.ILogger`, `com.itsaky.androidide.{app,managers,utils,xml.permissions}` bridge reference-internal APIs; `jdkx.lang.model.*`, `jdkx.tools.*` and `com.squareup.javapoet.*` are ported from the reference's `composite-builds/build-deps` instead of using Maven JavaPoet (which requires JDK `javax.lang.model`).
 - `com.androidide.compiler.BuildService` is an extension-point stub for a non-Gradle build pipeline. Gradle `.gradle`/`.gradle.kts` files in user projects are parsed as configuration inputs by `GradleConfigParser`.
 
 ## Architecture

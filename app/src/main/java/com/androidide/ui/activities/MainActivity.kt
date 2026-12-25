@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
     private val backCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
             if (creatingProject) return
-            setScreen(if (screen == SCREEN_TEMPLATE_DETAILS) SCREEN_TEMPLATE_LIST else SCREEN_MAIN)
+            navigateTo(if (screen == SCREEN_TEMPLATE_DETAILS) SCREEN_TEMPLATE_LIST else SCREEN_MAIN)
         }
     }
 
@@ -103,15 +103,15 @@ class MainActivity : ComponentActivity() {
                                 .getOrDefault(emptyList()),
                             onSelect = { template ->
                                 selectedTemplate = template
-                                setScreen(SCREEN_TEMPLATE_DETAILS)
+                                navigateTo(SCREEN_TEMPLATE_DETAILS)
                             },
-                            onExit = { setScreen(SCREEN_MAIN) }
+                            onExit = { navigateTo(SCREEN_MAIN) }
                         )
                         else -> selectedTemplate?.let { template ->
                             TemplateDetailsScreen(
                                 template = template,
                                 creating = creatingProject,
-                                onPrevious = { setScreen(SCREEN_TEMPLATE_LIST) },
+                                onPrevious = { navigateTo(SCREEN_TEMPLATE_LIST) },
                                 onCreate = { values -> createProject(template, values) }
                             )
                         }
@@ -123,7 +123,7 @@ class MainActivity : ComponentActivity() {
         openLastProject()
     }
 
-    private fun setScreen(next: Int) {
+    private fun navigateTo(next: Int) {
         previousScreen = screen
         screen = next
         backCallback.isEnabled = next != SCREEN_MAIN
@@ -131,7 +131,7 @@ class MainActivity : ComponentActivity() {
 
     private fun onMainAction(id: Int) {
         when (id) {
-            0 -> setScreen(SCREEN_TEMPLATE_LIST)
+            0 -> navigateTo(SCREEN_TEMPLATE_LIST)
             1 -> openFolderLauncher.launch(null)
             2 -> showCloneDialog()
             3 -> Toast.makeText(this, R.string.bottom_empty, Toast.LENGTH_SHORT).show()
@@ -150,7 +150,7 @@ class MainActivity : ComponentActivity() {
                 creatingProject = false
                 Toast.makeText(this@MainActivity, R.string.project_created_successfully,
                     Toast.LENGTH_SHORT).show()
-                setScreen(SCREEN_MAIN)
+                navigateTo(SCREEN_MAIN)
                 openProject(result)
             }
 
