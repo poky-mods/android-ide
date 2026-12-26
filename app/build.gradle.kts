@@ -116,6 +116,9 @@ dependencies {
     implementation("androidx.documentfile:documentfile:1.0.1")
     implementation("com.google.android.material:material:1.12.0")
 
+    // Determinate, animated download progress indicator (onboarding + SDK manager).
+    implementation("com.github.skydoves:progressview:1.1.3")
+
     // The same Sora editor engine used by the reference IDE, from Maven Central.
     implementation("io.github.Rosemoe.sora-editor:editor:0.23.4")
     // Used by the ported JavaPoet sources; declaring it explicitly avoids relying on a transitive version.

@@ -10,7 +10,7 @@ import com.androidide.databinding.FragmentOnboardingSlideBinding
 /** Immutable snapshot of the SDK setup card shown on onboarding slide 2. */
 data class OnboardingSlideState(
     val setupStatus: String = "",
-    val setupPercent: Int = 0,
+    val setupPercent: Float = 0f,
     val setupRunning: Boolean = false
 )
 
@@ -49,11 +49,8 @@ class OnboardingSlideAdapter : RecyclerView.Adapter<OnboardingSlideAdapter.ViewH
                 val showProgress = state.setupRunning
                 binding.slideSetupProgress.visibility =
                     if (showProgress) View.VISIBLE else View.GONE
-                binding.slideSetupPercent.visibility =
-                    if (showProgress && state.setupPercent > 0) View.VISIBLE else View.GONE
                 if (showProgress) {
-                    binding.slideSetupProgress.progress = state.setupPercent.coerceIn(0, 100)
-                    binding.slideSetupPercent.text = "${state.setupPercent}%"
+                    binding.slideSetupProgress.progress = state.setupPercent.coerceIn(0f, 100f)
                 }
             }
         }

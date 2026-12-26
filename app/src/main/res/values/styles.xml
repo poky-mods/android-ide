@@ -130,6 +130,12 @@
         <item name="boxStrokeColor">@color/color_primary</item>
     </style>
 
+    <style name="Widget.Ide.TextInput.Outlined.ExposedDropdown" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxStrokeColor">@color/color_primary</item>
+        <item name="hintTextColor">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+    </style>
+
     <style name="Widget.Ide.IconButton" parent="Widget.AppCompat.ImageButton">
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
         <item name="android:tint">@color/text_secondary</item>

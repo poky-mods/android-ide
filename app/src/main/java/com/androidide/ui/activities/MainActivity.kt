@@ -55,6 +55,7 @@ class MainActivity : BaseIdeActivity() {
     private var creatingProject = false
     private var lastProjectPrompted = false
     private val formValues = mutableMapOf<Int, Any>()
+    private val formObservers = mutableMapOf<com.itsaky.androidide.templates.Parameter<*>, com.itsaky.androidide.templates.Parameter.Observer<*>>()
 
     private val backCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
@@ -93,6 +94,7 @@ class MainActivity : BaseIdeActivity() {
         templateListAdapter = TemplateListAdapter { template ->
             selectedTemplate = template
             initializeFormValues(template)
+            bindTemplateDetails(template)
             navigateTo(SCREEN_TEMPLATE_DETAILS)
         }
         listBinding.templateGrid.layoutManager = GridLayoutManager(this, spanCount)
@@ -134,9 +136,28 @@ class MainActivity : BaseIdeActivity() {
         runCatching { TemplateProjectCreator.templates() }.getOrDefault(emptyList())
 
     private fun initializeFormValues(template: Template<*>) {
+        formObservers.forEach { (param, observer) ->
+            @Suppress("UNCHECKED_CAST")
+            (param as com.itsaky.androidide.templates.Parameter<Any>)
+                .removeObserver(observer as com.itsaky.androidide.templates.Parameter.Observer<Any>)
+        }
+        formObservers.clear()
         formValues.clear()
-        template.parameters.forEach { param ->
+        // Honor the template engine's pre-view hooks (e.g. unique default project name).
+        template.parameters.forEach { it.beforeCreateView() }
+        template.parameters.forEachIndexed { index, param ->
             param.value?.let { formValues[param.name] = it }
+            val observer = com.itsaky.androidide.templates.Parameter.Observer<Any> { updated ->
+                if (formValues[param.name] != updated.value) {
+                    formValues[param.name] = updated.value
+                    if (screen == SCREEN_TEMPLATE_DETAILS) {
+                        detailsBinding.templateParams.adapter?.notifyItemChanged(index)
+                    }
+                }
+            }
+            @Suppress("UNCHECKED_CAST")
+            (param as com.itsaky.androidide.templates.Parameter<Any>).observe(observer)
+            formObservers[param] = observer
         }
     }
 
@@ -269,8 +290,9 @@ class MainActivity : BaseIdeActivity() {
             0 -> navigateTo(SCREEN_TEMPLATE_LIST)
             1 -> openFolderLauncher.launch(null)
             2 -> showCloneDialog()
-            3 -> showTerminalDialog()
-            4 -> startActivity(Intent(this, PreferencesActivity::class.java))
+             3 -> showTerminalDialog()
+             7 -> startActivity(Intent(this, SdkManagerActivity::class.java))
+             4 -> startActivity(Intent(this, PreferencesActivity::class.java))
             5 -> openUrl(R.string.url_donate)
             6 -> openUrl(R.string.url_docs)
         }

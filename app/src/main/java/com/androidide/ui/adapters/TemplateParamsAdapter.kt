@@ -45,18 +45,24 @@ class TemplateParamsAdapter(
         val param = parameters[position]
         when (holder) {
             is BooleanHolder -> holder.bind(param, values[param.name] as? Boolean, enabled) {
-                values[param.name] = it
+                commit(param, it)
             }
             is EnumHolder -> holder.bind(param, values[param.name], enabled) {
-                values[param.name] = it
+                commit(param, it)
             }
             is StringHolder -> holder.bind(param, values[param.name]?.toString(), enabled) {
-                values[param.name] = it
+                commit(param, it)
             }
         }
     }
 
     override fun getItemCount(): Int = parameters.size
+
+    @Suppress("UNCHECKED_CAST")
+    private fun commit(param: Parameter<*>, value: Any) {
+        values[param.name] = value
+        (param as Parameter<Any>).setValue(value)
+    }
 
     private class StringHolder(private val binding: ItemParamStringBinding) :
         RecyclerView.ViewHolder(binding.root) {

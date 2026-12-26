@@ -14,6 +14,7 @@ fun referenceMainActions(): List<MainAction> = listOf(
     MainAction(1, R.string.msg_open_existing_project, R.drawable.ic_folder),
     MainAction(2, R.string.git_clone_repo, R.drawable.ic_git),
     MainAction(3, R.string.title_terminal, R.drawable.ic_terminal),
+    MainAction(7, R.string.menu_sdk_manager, R.drawable.ic_android),
     MainAction(4, R.string.msg_preferences, R.drawable.ic_settings),
     MainAction(5, R.string.btn_donate, R.drawable.ic_heart),
     MainAction(6, R.string.btn_docs, R.drawable.ic_docs)

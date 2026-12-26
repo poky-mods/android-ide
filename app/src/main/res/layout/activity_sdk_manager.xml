@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -10,8 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/surface"
-        app:title="@string/sdk_manager_title"
-        xmlns:app="http://schemas.android.com/apk/res-auto" />
+        app:title="@string/sdk_manager_title" />
 
     <View
         android:layout_width="match_parent"
@@ -25,12 +25,23 @@
         android:padding="16dp"
         android:textColor="@color/text_secondary" />
 
-    <ProgressBar
+    <com.skydoves.progressview.ProgressView
         android:id="@+id/sdk_progress"
-        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="16dp"
+        android:layout_height="18dp"
+        android:layout_marginHorizontal="@dimen/ide_space_16"
+        android:layout_marginBottom="@dimen/ide_space_12"
+        app:progressview_autoAnimate="true"
+        app:progressview_duration="200"
+        app:progressview_highlightColor="@color/color_primary"
+        app:progressview_progress="0"
+        app:progressview_progressBarColor="@color/surface_dim"
+        app:progressview_progressBarRadius="9dp"
+        app:progressview_progressRadius="9dp"
+        app:progressview_labelText="0%"
+        app:progressview_labelColor="@color/text_primary"
+        app:progressview_labelSize="12sp"
+        app:progressview_labelGravity="end"
         android:visibility="gone" />
 
     <ListView

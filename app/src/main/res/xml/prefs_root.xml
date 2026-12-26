@@ -43,12 +43,6 @@
 
     <PreferenceCategory app:title="@string/prefs_category_shortcuts">
         <Preference
-            app:key="prefs_shortcut_sdk_manager"
-            app:title="@string/menu_sdk_manager"
-            app:summary="@string/prefs_sdk_manager_summary"
-            app:icon="@drawable/ic_gradle" />
-
-        <Preference
             app:key="prefs_shortcut_docs"
             app:title="@string/btn_docs"
             app:summary="@string/prefs_docs_summary"

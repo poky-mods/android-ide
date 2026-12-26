@@ -1,15 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/param_enum_layout"
-    style="@style/Widget.Ide.TextInput"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/ide_space_12">
-
-    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-        android:id="@+id/param_enum_input"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="none"
-        android:textColor="@color/text_primary" />
-</com.google.android.material.textfield.TextInputLayout>
+[Earlier content for /workspace/app/src/main/res/layout/item_param_enum.xml (383 chars, already written to disk). The module surface below may not show every signature you need — re-read with read_file before editing this file again, OR before importing/calling anything from it in another file. Do not recreate it from scratch and do not guess a function's parameters from memory.]

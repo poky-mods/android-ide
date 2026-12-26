@@ -185,13 +185,6 @@ public final class PreferencesActivity extends BaseIdeActivity {
 
         @Override
         protected void onPreferencesCreated() {
-            Preference sdkManager = findPreference("prefs_shortcut_sdk_manager");
-            if (sdkManager != null) {
-                sdkManager.setOnPreferenceClickListener(p -> {
-                    startActivity(new Intent(requireContext(), SdkManagerActivity.class));
-                    return true;
-                });
-            }
             Preference docs = findPreference("prefs_shortcut_docs");
             if (docs != null) {
                 docs.setOnPreferenceClickListener(p -> openUrl(requireContext(), R.string.url_docs));

@@ -3,15 +3,14 @@ package com.androidide.ui.activities;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.ListView;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.appcompat.widget.Toolbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.skydoves.progressview.ProgressView;
 
 import com.androidide.R;
 import com.androidide.core.IdePreferences;
@@ -25,7 +24,7 @@ import java.util.List;
 public final class SdkManagerActivity extends BaseIdeActivity {
 
     private ListView platformList;
-    private ProgressBar progressBar;
+    private ProgressView progressView;
     private TextView statusText;
     private ArrayAdapter<String> adapter;
     private final List<Integer> apis = new ArrayList<>();
@@ -40,7 +39,7 @@ public final class SdkManagerActivity extends BaseIdeActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
 
         platformList = findViewById(R.id.platform_list);
-        progressBar = findViewById(R.id.sdk_progress);
+        progressView = findViewById(R.id.sdk_progress);
         statusText = findViewById(R.id.sdk_status);
         adapter = new ArrayAdapter<>(this, R.layout.item_platform, R.id.text1, new ArrayList<>());
         platformList.setAdapter(adapter);
@@ -74,22 +73,35 @@ public final class SdkManagerActivity extends BaseIdeActivity {
     }
 
     private void download(int api) {
-        progressBar.setVisibility(View.VISIBLE);
-        progressBar.setIndeterminate(true);
+        progressView.setVisibility(View.VISIBLE);
+        progressView.setProgress(0f);
+        progressView.setLabelText("0%");
         statusText.setText(getString(R.string.sdk_downloading, api));
         TaskRunner.run(() -> {
-            SdkManager.ensurePlatform(api, (message, percent) -> TaskRunner.onMain(() -> {
-                statusText.setText(message);
-                progressBar.setIndeterminate(percent <= 0);
-                if (percent > 0) {
-                    progressBar.setProgress(percent);
+            SdkManager.ensurePlatform(api, new SdkManager.ProgressListener() {
+                @Override
+                public void onProgress(String message, int percent) {
+                    TaskRunner.onMain(() -> {
+                        statusText.setText(message);
+                        progressView.setProgress(Math.max(0f, Math.min(100f, percent)));
+                    });
                 }
-            }));
+
+                @Override
+                public void onDownloadProgress(long downloadedBytes, long totalBytes) {
+                    if (totalBytes > 0) {
+                        TaskRunner.onMain(() -> statusText.setText(getString(
+                                R.string.sdk_download_progress,
+                                downloadedBytes / 1048576.0,
+                                totalBytes / 1048576.0)));
+                    }
+                }
+            });
             return api;
         }, new TaskRunner.ResultCallback<Integer>() {
             @Override
             public void onSuccess(Integer result) {
-                progressBar.setVisibility(View.GONE);
+                progressView.setVisibility(View.GONE);
                 Toast.makeText(SdkManagerActivity.this,
                         getString(R.string.sdk_ready, result), Toast.LENGTH_SHORT).show();
                 refresh();
@@ -97,7 +109,7 @@ public final class SdkManagerActivity extends BaseIdeActivity {
 
             @Override
             public void onError(Throwable error) {
-                progressBar.setVisibility(View.GONE);
+                progressView.setVisibility(View.GONE);
                 Toast.makeText(SdkManagerActivity.this, error.getMessage(),
                         Toast.LENGTH_LONG).show();
                 refresh();

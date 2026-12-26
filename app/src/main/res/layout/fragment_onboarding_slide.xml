@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -54,21 +55,22 @@
                 android:textColor="@color/color_accent"
                 android:textAppearance="@style/TextAppearance.Ide.BodyMedium" />
 
-            <ProgressBar
+            <com.skydoves.progressview.ProgressView
                 android:id="@+id/slide_setup_progress"
-                style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="18dp"
                 android:layout_marginTop="@dimen/ide_space_12"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/slide_setup_percent"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/ide_space_8"
-                android:gravity="center_horizontal"
-                android:textAppearance="@style/TextAppearance.Ide.MonoBodySmall"
+                app:progressview_autoAnimate="true"
+                app:progressview_duration="200"
+                app:progressview_highlightColor="@color/color_primary"
+                app:progressview_progress="0"
+                app:progressview_progressBarColor="@color/surface_dim"
+                app:progressview_progressBarRadius="9dp"
+                app:progressview_progressRadius="9dp"
+                app:progressview_labelText="0%"
+                app:progressview_labelColor="@color/text_primary"
+                app:progressview_labelSize="12sp"
+                app:progressview_labelGravity="end"
                 android:visibility="gone" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

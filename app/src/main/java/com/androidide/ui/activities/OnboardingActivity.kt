@@ -29,7 +29,7 @@ class OnboardingActivity : BaseIdeActivity() {
     private var setupRunning = false
     private var setupSucceeded = false
     private var setupStatus = ""
-    private var setupPercent = 0
+    private var setupPercent = 0f
     private var retryLabel = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,7 +55,7 @@ class OnboardingActivity : BaseIdeActivity() {
             setupRunning = savedInstanceState.getBoolean(STATE_RUNNING, false)
             setupSucceeded = savedInstanceState.getBoolean(STATE_SUCCEEDED, false)
             retryLabel = savedInstanceState.getBoolean(STATE_RETRY, false)
-            setupPercent = savedInstanceState.getInt(STATE_PERCENT, 0)
+            setupPercent = savedInstanceState.getFloat(STATE_PERCENT, 0f)
             setupStatus = savedInstanceState.getString(STATE_STATUS, setupStatus)
             if (setupRunning) {
                 // The background task died with the old activity instance; let the user retry.
@@ -86,7 +86,7 @@ class OnboardingActivity : BaseIdeActivity() {
         outState.putBoolean(STATE_RUNNING, setupRunning)
         outState.putBoolean(STATE_SUCCEEDED, setupSucceeded)
         outState.putBoolean(STATE_RETRY, retryLabel)
-        outState.putInt(STATE_PERCENT, setupPercent)
+        outState.putFloat(STATE_PERCENT, setupPercent)
         outState.putString(STATE_STATUS, setupStatus)
     }
 
@@ -156,13 +156,28 @@ class OnboardingActivity : BaseIdeActivity() {
         setupStatus = getString(R.string.setup_downloading_sdk)
         render()
         TaskRunner.run({
-            SdkManager.ensurePlatform(IdePreferences.DEFAULT_SDK) { message, percent ->
-                TaskRunner.onMain {
-                    setupStatus = message
-                    setupPercent = percent
-                    render()
+            SdkManager.ensurePlatform(IdePreferences.DEFAULT_SDK, object : SdkManager.ProgressListener {
+                override fun onProgress(message: String, percent: Int) {
+                    TaskRunner.onMain {
+                        setupStatus = message
+                        setupPercent = percent.toFloat()
+                        render()
+                    }
                 }
-            }
+
+                override fun onDownloadProgress(downloadedBytes: Long, totalBytes: Long) {
+                    if (totalBytes > 0) {
+                        TaskRunner.onMain {
+                            setupStatus = getString(
+                                R.string.setup_progress_mb,
+                                downloadedBytes / 1048576.0,
+                                totalBytes / 1048576.0
+                            )
+                            render()
+                        }
+                    }
+                }
+            })
             true
         }, object : TaskRunner.ResultCallback<Boolean> {
             override fun onSuccess(result: Boolean) {

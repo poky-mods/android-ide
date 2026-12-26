@@ -25,6 +25,9 @@ public final class SdkManager {
 
     public interface ProgressListener {
         void onProgress(String message, int percent);
+
+        default void onDownloadProgress(long downloadedBytes, long totalBytes) {
+        }
     }
 
     private SdkManager() {
@@ -110,7 +113,7 @@ public final class SdkManager {
         }
         File zipFile = new File(Environment.getCacheDir(), "platform-" + api + ".zip");
         notify(listener, "Downloading Android SDK " + api + " platform...", 0);
-        download(getPlatformUrl(api), zipFile, listener);
+        download(getPlatformUrl(api), zipFile, listener, 80);
 
         File extracted = new File(Environment.getCacheDir(), "platform-" + api);
         deleteRecursively(extracted);
@@ -154,8 +157,8 @@ public final class SdkManager {
         deleteRecursively(Environment.getPlatformDir(api));
     }
 
-    private static void download(String urlString, File target, ProgressListener listener)
-            throws IOException {
+    private static void download(String urlString, File target, ProgressListener listener,
+                                 int maxPercent) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(urlString).openConnection();
         connection.setConnectTimeout(20000);
         connection.setReadTimeout(60000);
@@ -172,17 +175,33 @@ public final class SdkManager {
                 byte[] buffer = new byte[65536];
                 int read;
                 int lastPercent = -1;
+                long lastNotifyTime = 0;
                 while ((read = in.read(buffer)) != -1) {
                     out.write(buffer, 0, read);
                     downloaded += read;
-                    if (total > 0 && listener != null) {
-                        int percent = (int) (downloaded * 80 / total);
-                        if (percent != lastPercent) {
-                            lastPercent = percent;
+                    if (listener != null) {
+                        long now = System.currentTimeMillis();
+                        if (total > 0) {
+                            int percent = (int) Math.min(maxPercent, downloaded * maxPercent / total);
+                            if (percent != lastPercent || now - lastNotifyTime >= 200) {
+                                lastPercent = percent;
+                                lastNotifyTime = now;
+                                listener.onDownloadProgress(downloaded, total);
+                                notify(listener, "Downloading platform (" + (downloaded / 1048576)
+                                        + " / " + (total / 1048576) + " MB)", percent);
+                            }
+                        } else if (now - lastNotifyTime >= 200) {
+                            lastNotifyTime = now;
+                            listener.onDownloadProgress(downloaded, -1);
                             notify(listener, "Downloading platform (" + (downloaded / 1048576)
-                                    + " / " + (total / 1048576) + " MB)", percent);
+                                    + " MB)", 0);
                         }
                     }
+                }
+                if (listener != null && total > 0) {
+                    listener.onDownloadProgress(downloaded, total);
+                    notify(listener, "Downloading platform (" + (downloaded / 1048576)
+                            + " / " + (total / 1048576) + " MB)", maxPercent);
                 }
             }
         } finally {
