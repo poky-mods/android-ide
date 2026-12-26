@@ -74,7 +74,7 @@ public final class SdkManagerActivity extends BaseIdeActivity {
 
     private void download(int api) {
         progressView.setVisibility(View.VISIBLE);
-        progressView.setProgress(0f);
+        progressView.setProgress(0f, false);
         progressView.setLabelText("0%");
         statusText.setText(getString(R.string.sdk_downloading, api));
         TaskRunner.run(() -> {
@@ -83,7 +83,10 @@ public final class SdkManagerActivity extends BaseIdeActivity {
                 public void onProgress(String message, int percent) {
                     TaskRunner.onMain(() -> {
                         statusText.setText(message);
-                        progressView.setProgress(Math.max(0f, Math.min(100f, percent)));
+                        float value = Math.max(0f, Math.min(100f, percent));
+                        progressView.setProgress(value, false);
+                        progressView.setLabelText(String.format(java.util.Locale.US,
+                                "%.0f%%", value));
                     });
                 }
 

@@ -44,13 +44,13 @@ class TemplateParamsAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val param = parameters[position]
         when (holder) {
-            is BooleanHolder -> holder.bind(param, values[param.name] as? Boolean, enabled) {
+            is BooleanHolder -> holder.bind(param, values[param.value] as? Boolean, enabled) {
                 commit(param, it)
             }
-            is EnumHolder -> holder.bind(param, values[param.name], enabled) {
+            is EnumHolder -> holder.bind(param, values[param.value], enabled) {
                 commit(param, it)
             }
-            is StringHolder -> holder.bind(param, values[param.name]?.toString(), enabled) {
+            is StringHolder -> holder.bind(param, values[param.value]?.toString(), enabled) {
                 commit(param, it)
             }
         }
@@ -60,7 +60,7 @@ class TemplateParamsAdapter(
 
     @Suppress("UNCHECKED_CAST")
     private fun commit(param: Parameter<*>, value: Any) {
-        values[param.name] = value
+        values[param.value] = value
         (param as Parameter<Any>).setValue(value)
     }
 

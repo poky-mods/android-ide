@@ -50,7 +50,9 @@ class OnboardingSlideAdapter : RecyclerView.Adapter<OnboardingSlideAdapter.ViewH
                 binding.slideSetupProgress.visibility =
                     if (showProgress) View.VISIBLE else View.GONE
                 if (showProgress) {
-                    binding.slideSetupProgress.progress = state.setupPercent.coerceIn(0f, 100f)
+                    val percent = state.setupPercent.coerceIn(0f, 100f)
+                    binding.slideSetupProgress.setProgress(percent, false)
+                    binding.slideSetupProgress.setLabelText("%.0f%%".format(percent))
                 }
             }
         }

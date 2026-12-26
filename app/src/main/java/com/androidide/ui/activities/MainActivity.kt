@@ -290,9 +290,9 @@ class MainActivity : BaseIdeActivity() {
             0 -> navigateTo(SCREEN_TEMPLATE_LIST)
             1 -> openFolderLauncher.launch(null)
             2 -> showCloneDialog()
-             3 -> showTerminalDialog()
-             7 -> startActivity(Intent(this, SdkManagerActivity::class.java))
-             4 -> startActivity(Intent(this, PreferencesActivity::class.java))
+            3 -> showTerminalDialog()
+            7 -> startActivity(Intent(this, SdkManagerActivity::class.java))
+            4 -> startActivity(Intent(this, PreferencesActivity::class.java))
             5 -> openUrl(R.string.url_donate)
             6 -> openUrl(R.string.url_docs)
         }

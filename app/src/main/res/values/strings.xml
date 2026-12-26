@@ -18,7 +18,7 @@
     <string name="setup_downloading_sdk">Downloading Android SDK 30…</string>
     <string name="setup_complete">Android SDK 30 is ready</string>
     <string name="setup_failed">Setup failed: %1$s</string>
-    <string name="setup_progress_mb">Downloading Android SDK 30 · %.1f / %.1f MB</string>
+    <string name="setup_progress_mb">Downloading Android SDK 30 · %1$1.1f / %2$1.1f MB</string>
     <string name="action_continue">Continue</string>
     <string name="action_finish">Finish</string>
     <string name="action_retry">Retry</string>
@@ -95,7 +95,7 @@
     <string name="sdk_manager_title">SDK manager</string>
     <string name="sdk_installed_count">Installed platforms: %1$d</string>
     <string name="sdk_downloading">Downloading Android API %1$d…</string>
-    <string name="sdk_download_progress">Downloading platform · %.1f / %.1f MB</string>
+    <string name="sdk_download_progress">Downloading platform · %1$1.1f / %2$1.1f MB</string>
     <string name="sdk_ready">Android API %1$d installed</string>
     <string name="sdk_default_locked">The default SDK 30 platform cannot be removed</string>
     <string name="sdk_remove_title">Remove platform?</string>
