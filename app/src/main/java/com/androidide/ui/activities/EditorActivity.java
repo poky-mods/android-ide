@@ -32,7 +32,9 @@ import com.androidide.project.GradleConfigParser;
 import com.androidide.project.ProjectWorkspace;
 import com.androidide.ui.fragments.BottomSheetFragment;
 import com.androidide.ui.fragments.EditorSidebarFragment;
-import com.androidide.ui.fragments.ProjectExplorerFragment;
+import com.itsaky.androidide.handlers.FileTreeActionHandler;
+import com.itsaky.androidide.handlers.FileTreeHost;
+import org.greenrobot.eventbus.EventBus;
 import com.androidide.util.BuildLog;
 import com.androidide.util.FileIO;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -52,7 +54,7 @@ import java.util.List;
  * editor, search/replace panel and a draggable bottom output sheet.
  */
 public final class EditorActivity extends BaseIdeActivity
-        implements ProjectExplorerFragment.OnFileSelected, EditorSidebarFragment.Host {
+        implements FileTreeHost, EditorSidebarFragment.Host {
 
     public static final String EXTRA_PROJECT_DIR = "project_dir";
 
@@ -81,6 +83,7 @@ public final class EditorActivity extends BaseIdeActivity
     private boolean syncingTabs;
     private boolean caseSensitive;
     private boolean regexSearch;
+    private FileTreeActionHandler fileTreeActionHandler;
 
     private final Runnable preferencesListener = () -> {
         if (codeEditor != null) {
@@ -127,6 +130,9 @@ public final class EditorActivity extends BaseIdeActivity
         toolbar.getNavigationIcon().setTint(ContextCompat.getColor(this, R.color.text_primary));
         toolbar.setNavigationOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
         toolbar.post(() -> setToolbarTitle(null));
+
+        fileTreeActionHandler = new FileTreeActionHandler(this);
+        EventBus.getDefault().register(fileTreeActionHandler);
 
         setupDrawer();
         setupBottomSheet();
@@ -330,13 +336,25 @@ public final class EditorActivity extends BaseIdeActivity
     }
 
     @Override
-    public void onFileSelected(File file) {
-        drawerLayout.closeDrawer(GravityCompat.START);
+    public void openTreeFile(File file) {
         try {
             openFile(file);
         } catch (IOException e) {
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Override
+    public void closeTreeFile(File file) {
+        EditorDocument doc = findTab(file);
+        if (doc != null) {
+            closeTab(doc);
+        }
+    }
+
+    @Override
+    public void closeTreeDrawer() {
+        drawerLayout.closeDrawer(GravityCompat.START);
     }
 
     private void openFile(File file) throws IOException {
@@ -693,6 +711,9 @@ public final class EditorActivity extends BaseIdeActivity
 
     @Override
     protected void onDestroy() {
+        if (fileTreeActionHandler != null) {
+            EventBus.getDefault().unregister(fileTreeActionHandler);
+        }
         IdeApplication.removePreferencesListener(preferencesListener);
         super.onDestroy();
         codeEditor.release();

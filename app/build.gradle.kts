@@ -114,7 +114,13 @@ dependencies {
     implementation("androidx.preference:preference:1.2.1")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation("androidx.documentfile:documentfile:1.0.1")
+    implementation("androidx.transition:transition:1.5.0")
     implementation("com.google.android.material:material:1.12.0")
+
+    // Reference AndroidIDE project file tree stack (AndroidTreeView + EventBus + utilcodex).
+    implementation("com.blankj:utilcodex:1.31.1")
+    implementation("org.greenrobot:eventbus:3.3.1")
+    implementation("org.slf4j:slf4j-api:2.0.13")
 
     // Determinate, animated download progress indicator (onboarding + SDK manager).
     implementation("com.github.skydoves:progressview:1.1.3")

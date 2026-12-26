@@ -2,14 +2,11 @@ package com.androidide.ui.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -44,10 +41,7 @@ public final class EditorSidebarFragment extends Fragment {
 
     private NavigationRailView navigation;
     private TextView title;
-    private View searchRow;
-    private EditText filterInput;
-    private ImageButton filterClear;
-    private ProjectExplorerFragment explorer;
+    private View explorerPane;
     private View variantsPanel;
     private ListView variantsList;
     private TextView variantsEmpty;
@@ -64,9 +58,7 @@ public final class EditorSidebarFragment extends Fragment {
         navigation = requireActivity().findViewById(R.id.sidebar_navigation);
         title = requireActivity().findViewById(R.id.sidebar_title);
 
-        searchRow = view.findViewById(R.id.sidebar_search_row);
-        filterInput = view.findViewById(R.id.sidebar_filter);
-        filterClear = view.findViewById(R.id.sidebar_filter_clear);
+        explorerPane = view.findViewById(R.id.explorer_fragment);
         variantsPanel = view.findViewById(R.id.variants_panel);
         variantsList = view.findViewById(R.id.variants_list);
         variantsEmpty = view.findViewById(R.id.variants_empty);
@@ -74,21 +66,6 @@ public final class EditorSidebarFragment extends Fragment {
         terminalTitle = view.findViewById(R.id.terminal_title);
         terminalOutput = view.findViewById(R.id.terminal_output);
         terminalInput = view.findViewById(R.id.terminal_input);
-
-        explorer = (ProjectExplorerFragment) getChildFragmentManager()
-                .findFragmentById(R.id.explorer_fragment);
-
-        filterInput.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void afterTextChanged(Editable s) {
-                if (explorer != null) {
-                    explorer.filter(s.toString());
-                }
-                filterClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
-            }
-        });
-        filterClear.setOnClickListener(v -> filterInput.setText(""));
 
         view.findViewById(R.id.terminal_send).setOnClickListener(v -> runCommand());
         terminalInput.setOnEditorActionListener((v, actionId, event) -> {
@@ -139,10 +116,7 @@ public final class EditorSidebarFragment extends Fragment {
     }
 
     private void showPane(int index, int titleRes) {
-        searchRow.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
-        if (explorer != null && explorer.getView() != null) {
-            explorer.getView().setVisibility(index == 0 ? View.VISIBLE : View.GONE);
-        }
+        explorerPane.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
         variantsPanel.setVisibility(index == 1 ? View.VISIBLE : View.GONE);
         terminalPanel.setVisibility(index == 2 ? View.VISIBLE : View.GONE);
         if (title != null) {

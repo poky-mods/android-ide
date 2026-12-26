@@ -6,35 +6,6 @@
     android:orientation="vertical"
     android:background="@color/surface_container">
 
-    <LinearLayout
-        android:id="@+id/sidebar_search_row"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/ide_space_8">
-
-        <EditText
-            android:id="@+id/sidebar_filter"
-            android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_weight="1"
-            android:background="@color/surface"
-            android:hint="@string/msg_filter_files"
-            android:inputType="text"
-            android:paddingHorizontal="@dimen/ide_space_8"
-            android:textSize="13sp" />
-
-        <ImageButton
-            android:id="@+id/sidebar_filter_clear"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cancel"
-            android:src="@drawable/ic_close"
-            android:visibility="gone" />
-    </LinearLayout>
-
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -42,7 +13,7 @@
 
         <fragment
             android:id="@+id/explorer_fragment"
-            android:name="com.androidide.ui.fragments.ProjectExplorerFragment"
+            android:name="com.itsaky.androidide.fragments.sidebar.FileTreeFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:tag="explorer" />
