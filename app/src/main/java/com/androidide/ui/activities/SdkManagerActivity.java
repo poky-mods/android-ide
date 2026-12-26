@@ -74,7 +74,7 @@ public final class SdkManagerActivity extends BaseIdeActivity {
 
     private void download(int api) {
         progressView.setVisibility(View.VISIBLE);
-        progressView.setProgress(0f, false);
+        progressView.setProgress(0f);
         progressView.setLabelText("0%");
         statusText.setText(getString(R.string.sdk_downloading, api));
         TaskRunner.run(() -> {
@@ -84,7 +84,7 @@ public final class SdkManagerActivity extends BaseIdeActivity {
                     TaskRunner.onMain(() -> {
                         statusText.setText(message);
                         float value = Math.max(0f, Math.min(100f, percent));
-                        progressView.setProgress(value, false);
+                        progressView.setProgress(value);
                         progressView.setLabelText(String.format(java.util.Locale.US,
                                 "%.0f%%", value));
                     });
@@ -93,10 +93,17 @@ public final class SdkManagerActivity extends BaseIdeActivity {
                 @Override
                 public void onDownloadProgress(long downloadedBytes, long totalBytes) {
                     if (totalBytes > 0) {
-                        TaskRunner.onMain(() -> statusText.setText(getString(
-                                R.string.sdk_download_progress,
-                                downloadedBytes / 1048576.0,
-                                totalBytes / 1048576.0)));
+                        TaskRunner.onMain(() -> {
+                            float value = Math.max(0f, Math.min(100f,
+                                    downloadedBytes * 80f / totalBytes));
+                            statusText.setText(getString(
+                                    R.string.sdk_download_progress,
+                                    downloadedBytes / 1048576.0,
+                                    totalBytes / 1048576.0));
+                            progressView.setProgress(value);
+                            progressView.setLabelText(String.format(java.util.Locale.US,
+                                    "%.0f%%", value));
+                        });
                     }
                 }
             });

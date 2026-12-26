@@ -173,6 +173,7 @@ class OnboardingActivity : BaseIdeActivity() {
                                 downloadedBytes / 1048576.0,
                                 totalBytes / 1048576.0
                             )
+                            setupPercent = (downloadedBytes * 80.0 / totalBytes).toFloat()
                             render()
                         }
                     }

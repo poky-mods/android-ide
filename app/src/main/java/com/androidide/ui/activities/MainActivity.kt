@@ -150,9 +150,9 @@ class MainActivity : BaseIdeActivity() {
             val observer = com.itsaky.androidide.templates.Parameter.Observer<Any> { updated ->
                 if (formValues[param.name] != updated.value) {
                     formValues[param.name] = updated.value
-                    if (screen == SCREEN_TEMPLATE_DETAILS) {
-                        detailsBinding.templateParams.adapter?.notifyItemChanged(index)
-                    }
+                }
+                if (screen == SCREEN_TEMPLATE_DETAILS) {
+                    detailsBinding.templateParams.adapter?.notifyItemChanged(index)
                 }
             }
             @Suppress("UNCHECKED_CAST")

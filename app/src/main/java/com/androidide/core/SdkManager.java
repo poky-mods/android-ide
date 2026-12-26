@@ -187,8 +187,6 @@ public final class SdkManager {
                                 lastPercent = percent;
                                 lastNotifyTime = now;
                                 listener.onDownloadProgress(downloaded, total);
-                                notify(listener, "Downloading platform (" + (downloaded / 1048576)
-                                        + " / " + (total / 1048576) + " MB)", percent);
                             }
                         } else if (now - lastNotifyTime >= 200) {
                             lastNotifyTime = now;
@@ -200,8 +198,6 @@ public final class SdkManager {
                 }
                 if (listener != null && total > 0) {
                     listener.onDownloadProgress(downloaded, total);
-                    notify(listener, "Downloading platform (" + (downloaded / 1048576)
-                            + " / " + (total / 1048576) + " MB)", maxPercent);
                 }
             }
         } finally {

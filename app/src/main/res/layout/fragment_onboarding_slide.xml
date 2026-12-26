@@ -60,7 +60,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="18dp"
                 android:layout_marginTop="@dimen/ide_space_12"
-                app:progressView_autoAnimate="false"
+                app:progressView_autoAnimate="true"
                 app:progressView_colorBackground="@color/surface_dim"
                 app:progressView_colorProgress="@color/color_primary"
                 app:progressView_duration="200"

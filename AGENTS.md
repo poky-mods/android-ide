@@ -37,6 +37,12 @@
 - `TextStyle.makeStyle(foregroundColorId, backgroundColorId, bold, italic, strikeThrough)`: the second argument is a **background** color id, not a foreground fallback. Always pass `0` for no background — passing `EditorColorScheme.TEXT_NORMAL` paints a near-black rectangle behind every syntax span in light mode.
 - Stock Sora `0.23.4` API differs from the reference's `0.23.4-ce8de8e-SNAPSHOT`: `EditorColorScheme(boolean)`, `StyleReceiver`, `Spans` vs `Spans.Modifier`, 4-arg `DiagnosticDetail`, `TextRange.getStart()/getEnd()`, `ContentReference.getLineSeparator(int)`, 2-arg `EventReceiver` lambdas.
 
+## ProgressView, sidebar & template form pitfalls
+- `com.github.skydoves:progressview:1.1.3` declares camelCase attributes (`app:progressView_*`, e.g. `progressView_colorProgress`, `progressView_labelColorInner`, `progressView_autoAnimate`) and a single `progress: Float` property (`setProgress(float)` in Java, `progress =` in Kotlin; there is no two-arg `setProgress`), plus `setLabelText(CharSequence)`. `progressView_autoAnimate="true"` animates changes.
+- Android string resources with multiple format args must use positional specs `%1$1.1f` / `%2$1.1f`, not `%1$.1f`; AAPT2 rejects the latter.
+- `fragment_editor_sidebar.xml` declares `variants_list` as a `ListView` with `choiceMode="singleChoice"` because `EditorSidebarFragment` casts it to `ListView` and uses `ArrayAdapter`/`setItemChecked`.
+- `MainActivity` must call `bindTemplateDetails(template)` when selecting a template (otherwise `template_params` RecyclerView has no adapter and the form is inert); `TemplateParamsAdapter` keys `formValues` by `param.name` (`@StringRes Int`), matching `TemplateProjectCreator.applyValues`.
+
 ## Build and verification
 - **Never invoke a local compiler/toolchain here** — compilation is done in GitHub CI (`.github/workflows/android-ci.yml`: `gradle assembleDebug testDebugUnitTest`) or on a PC.
 - Static checks: `python3 tmp/verify_rebuild.py` (XML, local resources, Java/Kotlin `R.*`, `findViewById`, fragment/preference classes, preference keys, single settings activity), `python3 tmp/check_res.py`, `python3 tmp/check_themes.py`.
