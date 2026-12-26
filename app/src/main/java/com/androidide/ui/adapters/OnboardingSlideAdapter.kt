@@ -52,9 +52,8 @@ class OnboardingSlideAdapter : RecyclerView.Adapter<OnboardingSlideAdapter.ViewH
                 if (showProgress) {
                     val percent = state.setupPercent.coerceIn(0f, 100f)
                     binding.slideSetupProgress.progress = percent
-                    binding.slideSetupProgress.setLabelText(
+                    binding.slideSetupProgress.labelText =
                         java.lang.String.format(java.util.Locale.US, "%.0f%%", percent)
-                    )
                 }
             }
         }
